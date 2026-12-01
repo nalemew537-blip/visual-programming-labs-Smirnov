@@ -11,7 +11,7 @@
 | 04-style.png | Новый стиль на основе переменной | Не сделан |
 | 05-component.png | Добавленный готовый компонент | Не сделан |
 | 06-data-type.png | ReadingLog и три поля разных типов | Не сделан |
-| 07-data-records.webp | Три записи App Data без дубликатов | **Сохранён в репозитории** |
+| 07-data-records.png | Три записи App Data без дубликатов | Снимок получен в чате; ещё не добавлен в репозиторий |
 | 08-workflow-create.png | Preview с результатом CRUD | Не сделан |
 | 09-workflow-create.png | Workflow создания | Не сделан |
 | 10-workflow-delete.png | Workflow удаления | Не сделан |
