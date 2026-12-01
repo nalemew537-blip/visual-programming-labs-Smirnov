@@ -15,7 +15,7 @@
 
 ## 2. Исследование идеи
 
-Требование методички: изучить 1–2 Bubble Build Guides, сохранить 2–3 скриншота, описать полезные идеи и применить минимум одну идею с фиксацией «до/после». Этот этап ещё не выполнен. После изучения Build Guides добавить выводы и скриншоты в `screenshots/02-buildguide-*.png`.
+Требование методички: изучить 1–2 Bubble Build Guides, сохранить 2–3 скриншота, описать полезные идеи и применить минимум одну идею с фиксацией «до/после». Build Guide «Book data type and database» открыт и изучен. По нему в существующий тип Book добавлены поля Owner (User) и Public (yes/no). На скриншоте редактора подтверждены Title (text), Author (text), Is read (yes/no), Owner (User), Public (yes/no), а также встроенные Creator, Modified Date и Created Date. Сам скриншот пока остаётся в переписке и ещё не добавлен в репозиторий. Второе руководство ещё предстоит изучить. После применения идей добавить выводы и скриншоты в `screenshots/02-buildguide-*.png`.
 
 Для проектирования базы и списка дополнительно использованы официальные справочные материалы Bubble:
 - [The database](https://manual.bubble.io/help-guides/data/the-database): Data Type, fields, searches, Repeating Group.
