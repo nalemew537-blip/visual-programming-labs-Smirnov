@@ -58,7 +58,7 @@ run("project.properties has the expected Kodular project metadata", test_project
 def test_screen_scm():
     scm = archive_data["scm"]
     require("#|" in scm and "$JSON" in scm and "|#" in scm, "Screen1.scm JSON wrapper is missing")
-    raw = scm.split("#|$JSON", 1)[1].split("|#", 1)[0].strip()
+    raw = scm.split("$JSON", 1)[1].split("|#", 1)[0].strip()
     data = json.loads(raw)
     props = data["Properties"]
     components = props.get("$Components", [])
