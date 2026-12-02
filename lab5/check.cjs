@@ -179,40 +179,44 @@ const record = (name, status, details) => {
     result.importedFlow = importedFacts;
     record("Import final JSON and verify flow in Typebot editor", "passed", importedFacts);
 
-    const publishButton = page.getByRole("button", { name: /^publish$/i }).first();
-    await publishButton.waitFor({ state: "visible", timeout: 20000 });
-    await page.waitForFunction(
-      () => {
-        const button = [...document.querySelectorAll("button")].find((item) => item.textContent.trim() === "Publish");
-        return Boolean(button && !button.disabled);
-      },
-      null,
-      { timeout: 30000 }
+    const publishResponse = await page.request.post(
+      base + "/api/v1/typebots/" + botId + "/publish",
+      { data: { typebotId: botId } }
     );
-    await publishButton.click();
-    try {
-      await page.waitForFunction(
-        () => {
-          const buttons = [...document.querySelectorAll("button")].map((item) => item.textContent.trim());
-          return location.pathname.endsWith("/share") || buttons.includes("Published");
-        },
-        null,
-        { timeout: 30000 }
-      );
-    } catch (error) {
-      const currentText = (await page.locator("body").innerText()).slice(0, 2500);
-      throw new Error("Publish did not complete in the editor. URL=" + page.url() + "; page=" + currentText);
+    const publishBody = await publishResponse.text();
+    if (!publishResponse.ok()) {
+      throw new Error("Typebot publish endpoint returned HTTP " + publishResponse.status() + ": " + publishBody.slice(0, 1800));
     }
-    await page.waitForTimeout(1000);
-    await page.screenshot({ path: path.join(shots, "04-published-editor.png"), fullPage: true });
+    const publishResult = publishBody ? JSON.parse(publishBody) : {};
+    record("Publish Typebot through authenticated Typebot API", "passed", {
+      message: publishResult.message,
+      warnings: publishResult.warnings ?? [],
+    });
+
+    const publishedResponse = await page.request.get(
+      base + "/api/v1/typebots/" + botId + "/publishedTypebot"
+    );
+    if (!publishedResponse.ok()) {
+      throw new Error("Published Typebot check returned HTTP " + publishedResponse.status());
+    }
+    const publishedResult = await publishedResponse.json();
+    if (!publishedResult.publishedTypebot) {
+      throw new Error("Publish endpoint returned success but no publishedTypebot record exists");
+    }
+    record("Verify publishedTypebot record exists", "passed", {
+      version: publishedResult.publishedTypebot.version,
+    });
 
     const shareUrl = base + "/typebots/" + botId + "/share";
-    if (!page.url().endsWith("/share")) {
-      await page.goto(shareUrl, { waitUntil: "domcontentloaded" });
-    }
-    await page.waitForTimeout(1500);
+    await page.goto(shareUrl, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(
+      () => [...document.querySelectorAll("button")].some((item) => item.textContent.trim() === "Published"),
+      null,
+      { timeout: 20000 }
+    );
+    await page.waitForTimeout(1000);
+    await page.screenshot({ path: path.join(shots, "04-published-editor.png"), fullPage: true });
     await page.screenshot({ path: path.join(shots, "05-share.png"), fullPage: true });
-
     const shareBody = await page.locator("body").innerText();
     const publicId = await page.locator("p.truncate").first().evaluate((element) => {
       const row = element.parentElement;
