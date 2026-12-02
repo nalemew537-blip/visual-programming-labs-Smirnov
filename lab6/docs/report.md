@@ -20,14 +20,17 @@ Screen1, Label, TextBox, Button, Click, if/else, text is empty, get/set Text, jo
 
 ## Автоматическая структурная проверка
 
-Добавлен check.py и GitHub Actions workflow. Последний запуск CI 02.12.2026 завершился успешно: 5/5 групп проверок. [Результат GitHub Actions](https://github.com/nalemew-blip/visual-programming-labs-Smirnov/actions/runs/46810487116). Проверяются:
+Добавлен check.py и GitHub Actions workflow. Последний запуск CI 02.12.2026 завершился успешно: **5/5 групп проверок**. [Результат GitHub Actions](https://github.com/nalemew-blip/visual-programming-labs-Smirnov/actions/runs/46811115065).
+
+Проверяются:
 - целостность ZIP-архива и CRC;
 - наличие project.properties, Screen1.scm и Screen1.bky внутри AIA;
 - совпадение файлов архива с исходниками в source;
 - корректность JSON-структуры Screen1.scm и наличие пяти UI-компонентов;
-- корректность Blockly XML и наличие Button Click, if/else, проверки пустого имени и сборки приветствия.
+- связи Blockly: Button Click → if/else → проверка пустого TextBox → установка сообщения либо сборка приветствия;
+- выполнение двух тестовых случаев на фактической Blockly-цепочке: пустое имя → «Введите имя!», «Арсений» → «Привет, Арсений!».
 
-GitHub Actions run 46809691365 завершился со статусом success: все 4 группы структурных проверок пройдены. Результат: https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/46809691365. Проверка подтверждает целостность архива и структуру проекта, но не заменяет импорт в Kodular Creator и запуск на устройстве.
+Это структурно-логическая проверка исходного AIA. Она не заменяет импорт в Kodular Creator, запуск Companion и реальные скриншоты.
 
 ## Проверка в Kodular Creator
 
