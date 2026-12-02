@@ -45,14 +45,3 @@ jobs:
           path: |
             lab5/evidence
             lab5/screenshots
-      - name: Commit evidence
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lab5/evidence lab5/screenshots
-          if ! git diff --cached --quiet; then
-            git commit -m "Lab5: record actual Typebot test evidence"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
