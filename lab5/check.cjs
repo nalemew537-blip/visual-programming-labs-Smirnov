@@ -191,25 +191,12 @@ const record = (name, status, details) => {
     await page.screenshot({ path: path.join(shots, "05-share.png"), fullPage: true });
 
     const shareBody = await page.locator("body").innerText();
-    const shareValues = await page.locator("input, a[href], code").evaluateAll((els) =>
-      els.map((el) => el.value || el.href || el.textContent || "")
-    );
-    const shareCandidates = [shareBody, ...shareValues];
-    let publicUrl;
-    for (const candidate of shareCandidates) {
-      const matchUrl = String(candidate).match(/https?:\/\/[^\s"'<>]*127\.0\.0\.1:8081\/([a-zA-Z0-9-]+)/);
-      if (matchUrl) {
-        publicUrl = viewer + "/" + matchUrl[1];
-        break;
-      }
-    }
-    if (!publicUrl) {
-      const publicIdMatch = shareBody.match(/(?:public id|publicId|ID)\s*[:：]?\s*([a-zA-Z0-9-]{8,})/i);
-      if (publicIdMatch) publicUrl = viewer + "/" + publicIdMatch[1];
-    }
-    if (!publicUrl) {
+    const normalizedShareText = shareBody.replace(/\s+/g, "");
+    const publicIdMatch = normalizedShareText.match(/127\.0\.0\.1:8081\/([a-zA-Z0-9-]+)/i);
+    if (!publicIdMatch) {
       throw new Error("Publish page did not expose a viewer URL. Page text: " + shareBody.slice(0, 2500));
     }
+    const publicUrl = viewer + "/" + publicIdMatch[1];
     result.localViewerUrl = publicUrl;
     record("Publish Typebot and obtain viewer URL", "passed", { publicUrl });
 
