@@ -1,0 +1,34 @@
+name: Lab8 Xano data and API contract validation
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/lab8-check.yml'
+      - 'lab8/**'
+  pull_request:
+    paths:
+      - '.github/workflows/lab8-check.yml'
+      - 'lab8/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate CSV, JSON, references and OpenAPI
+        run: node lab8/check.cjs
+      - name: Upload validation result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab8-static-validation
+          path: lab8/evidence/static-validation.json
+          if-no-files-found: warn

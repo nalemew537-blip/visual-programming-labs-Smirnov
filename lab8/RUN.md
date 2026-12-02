@@ -1,10 +1,33 @@
-# Реализация в Xano
+# Лабораторная №8 — Xano
 
-1. Открыть https://www.xano.com/, зарегистрироваться на бесплатном тарифе. Создать workspace lab8-smirnov-api.
-2. Использовать AI при создании workspace либо создать таблицы по docs/model.md вручную. Промпт: docs/xano-ai-prompt.txt.
-3. Импортировать три CSV из data/ в порядке studios, equipment, bookings; проверить reference.
-4. Создать API group «Smirnov / СДП УИР 241» и пять endpoint по docs/api.md, используя CRUD-шаблоны Xano.
-5. Выполнить тесты в Run & Debug, открыть Swagger, сохранить фактическую ссылку и скриншоты. Только учебные данные.
-6. Экспортировать workspace, если это доступно на бесплатном тарифе.
+## Подготовленные материалы
 
-Документация: https://www.xano.com/learn/creating-database-tables/ и https://www.xano.com/learn/xano-building-custom-crud-api-endpoints/.
+- Три CSV: data/studios.csv, data/equipment.csv, data/bookings.csv — по 10 записей.
+- data/seed.json — единый набор тех же данных.
+- docs/model.md — модель трёх таблиц и двух Table Reference.
+- docs/openapi.json — проект OpenAPI 3.0.3 для пяти CRUD endpoint.
+- check.cjs — проверка данных, связей, статусов и OpenAPI.
+- smoke-test.mjs — live smoke test реальных Xano endpoint после настройки.
+
+## Порядок выполнения
+
+1. Откройте docs/xano-setup.md и выполните шаги в Xano.
+2. Создайте workspace lab8-smirnov-api, три таблицы и две Table Reference.
+3. Импортируйте CSV строго в порядке: studios → equipment → bookings.
+4. Создайте API group Smirnov / СДП УИР 241 и пять endpoint.
+5. Пройдите проверки Run & Debug, откройте Swagger и сохраните реальные скриншоты.
+6. Скопируйте base URL API group и запустите node lab8/smoke-test.mjs с переменной XANO_API_BASE_URL.
+7. Внесите фактический URL Swagger и результаты live-тестов в docs/report.md.
+
+## Автоматическая локальная проверка
+
+Запуск: node lab8/check.cjs
+
+Проверяет CSV/JSON, 10 записей в каждой таблице, уникальность ID, 20 внешних ссылок, типы значений, распределение статусов и пять операций в OpenAPI. Это статическая проверка репозитория, не проверка запущенного Xano.
+
+## Документация
+
+- https://www.xano.com/learn/importing-data/
+- https://www.xano.com/learn/create-table-references-based-external-ids/
+- https://www.xano.com/learn/building-api-endpoints
+- https://www.xano.com/learn/xano-timestamps/
