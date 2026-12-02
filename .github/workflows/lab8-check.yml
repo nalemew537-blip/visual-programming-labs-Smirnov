@@ -27,10 +27,14 @@ jobs:
         run: node --check lab8/smoke-test.mjs
       - name: Validate CSV, JSON, references and OpenAPI
         run: node lab8/check.cjs
+      - name: Exercise smoke-test script against a local mock (not live Xano)
+        run: node lab8/test-smoke-mock.cjs
       - name: Upload validation result
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lab8-static-validation
-          path: lab8/evidence/static-validation.json
+          path: |
+            lab8/evidence/static-validation.json
+            lab8/evidence/mock-smoke-test.json
           if-no-files-found: warn
