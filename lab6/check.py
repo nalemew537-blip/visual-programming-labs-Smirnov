@@ -57,7 +57,7 @@ run("project.properties has the expected Kodular project metadata", test_project
 
 def test_screen_scm():
     scm = archive_data["scm"]
-    require("#|$JSON" in scm and "|#" in scm, "Screen1.scm JSON wrapper is missing")
+    require("#|" in scm and "$JSON" in scm and "|#" in scm, "Screen1.scm JSON wrapper is missing")
     raw = scm.split("#|$JSON", 1)[1].split("|#", 1)[0].strip()
     data = json.loads(raw)
     props = data["Properties"]
@@ -75,18 +75,18 @@ run("Screen1.scm JSON and five UI components are valid", test_screen_scm)
 
 def test_blocks():
     root = ET.fromstring(archive_data["bky"])
-    blocks = list(root.iter("block"))
+    blocks = [node for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "block"]
     types = {block.attrib.get("type") for block in blocks}
     require("component_event" in types, "Button Click event block missing")
     require("controls_if" in types, "if/else block missing")
     require("text_isempty" in types, "empty-name condition missing")
     require("text_join" in types, "greeting join block missing")
     require("component_set_get" in types, "component text get/set blocks missing")
-    texts = {node.text or "" for node in root.iter("field") if node.attrib.get("name") == "TEXT"}
+    texts = {node.text or "" for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "field" and node.attrib.get("name") == "TEXT"}
     require("Введите имя!" in texts, "empty-name message missing")
     require("Привет, " in texts and "!" in texts, "greeting text fragments missing")
     event = next(block for block in blocks if block.attrib.get("type") == "component_event")
-    mutation = event.find("mutation")
+    mutation = next((node for node in event if node.tag.rsplit("}", 1)[-1] == "mutation"), None)
     require(mutation is not None and mutation.attrib.get("instance_name") == "SmirnovHello", "Click event is not attached to greeting button")
     require(mutation.attrib.get("event_name") == "Click", "button Click event is missing")
 run("Screen1.bky XML contains the required greeting and if/else logic", test_blocks)
