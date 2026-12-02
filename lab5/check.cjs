@@ -191,12 +191,15 @@ const record = (name, status, details) => {
     await page.screenshot({ path: path.join(shots, "05-share.png"), fullPage: true });
 
     const shareBody = await page.locator("body").innerText();
-    const normalizedShareText = shareBody.replace(/\s+/g, "");
-    const publicIdMatch = normalizedShareText.match(/127\.0\.0\.1:8081\/([a-zA-Z0-9-]+)/i);
-    if (!publicIdMatch) {
-      throw new Error("Publish page did not expose a viewer URL. Page text: " + shareBody.slice(0, 2500));
+    const publicId = await page.locator("p.truncate").first().evaluate((element) => {
+      const row = element.parentElement;
+      const preview = row?.querySelector("button");
+      return preview?.textContent?.trim() ?? "";
+    });
+    if (!publicId || !/^[a-zA-Z0-9-]+$/.test(publicId)) {
+      throw new Error("Share page did not expose a valid editable public ID. ID=" + publicId + "; page text: " + shareBody.slice(0, 2500));
     }
-    const publicUrl = viewer + "/" + publicIdMatch[1];
+    const publicUrl = viewer + "/" + publicId;
     result.localViewerUrl = publicUrl;
     record("Publish Typebot and obtain viewer URL", "passed", { publicUrl });
 
