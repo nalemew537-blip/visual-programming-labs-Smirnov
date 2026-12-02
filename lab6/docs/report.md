@@ -27,7 +27,7 @@ Screen1, Label, TextBox, Button, Click, if/else, text is empty, get/set Text, jo
 - корректность JSON-структуры Screen1.scm и наличие пяти UI-компонентов;
 - корректность Blockly XML и наличие Button Click, if/else, проверки пустого имени и сборки приветствия.
 
-Эта проверка подтверждает целостность архива и структуру проекта. Она не заменяет импорт в Kodular Creator и запуск на устройстве.
+GitHub Actions run 46809691365 завершился со статусом success: все 4 группы структурных проверок пройдены. Результат: https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/46809691365. Проверка подтверждает целостность архива и структуру проекта, но не заменяет импорт в Kodular Creator и запуск на устройстве.
 
 ## Проверка в Kodular Creator
 
