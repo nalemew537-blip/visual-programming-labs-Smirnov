@@ -125,7 +125,7 @@ const record = (name, status, details) => {
     await page.screenshot({ path: path.join(shots, "02-workspace.png") });
 
     await page.goto(base + "/typebots/create", { waitUntil: "domcontentloaded" });
-    const importInput = page.locator('input[type="file"]').first();
+    const importInput = page.locator('input[type="file"][accept=".json"]').first();
     await importInput.waitFor({ state: "attached", timeout: 45000 });
     await importInput.setInputFiles(flowPath);
 
