@@ -181,13 +181,36 @@ const record = (name, status, details) => {
 
     const publishButton = page.getByRole("button", { name: /^publish$/i }).first();
     await publishButton.waitFor({ state: "visible", timeout: 20000 });
+    await page.waitForFunction(
+      () => {
+        const button = [...document.querySelectorAll("button")].find((item) => item.textContent.trim() === "Publish");
+        return Boolean(button && !button.disabled);
+      },
+      null,
+      { timeout: 30000 }
+    );
     await publishButton.click();
-    await page.waitForTimeout(3000);
+    try {
+      await page.waitForFunction(
+        () => {
+          const buttons = [...document.querySelectorAll("button")].map((item) => item.textContent.trim());
+          return location.pathname.endsWith("/share") || buttons.includes("Published");
+        },
+        null,
+        { timeout: 30000 }
+      );
+    } catch (error) {
+      const currentText = (await page.locator("body").innerText()).slice(0, 2500);
+      throw new Error("Publish did not complete in the editor. URL=" + page.url() + "; page=" + currentText);
+    }
+    await page.waitForTimeout(1000);
     await page.screenshot({ path: path.join(shots, "04-published-editor.png"), fullPage: true });
 
     const shareUrl = base + "/typebots/" + botId + "/share";
-    await page.goto(shareUrl, { waitUntil: "domcontentloaded" });
-    await page.waitForTimeout(2000);
+    if (!page.url().endsWith("/share")) {
+      await page.goto(shareUrl, { waitUntil: "domcontentloaded" });
+    }
+    await page.waitForTimeout(1500);
     await page.screenshot({ path: path.join(shots, "05-share.png"), fullPage: true });
 
     const shareBody = await page.locator("body").innerText();
