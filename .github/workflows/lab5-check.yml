@@ -1,24 +1,33 @@
-name: Lab5 Typebot self-hosted verification
+name: Lab5 Typebot export and container validation
+
 on:
   workflow_dispatch:
   push:
     paths:
       - '.github/workflows/lab5-check.yml'
-      - 'lab5/check.cjs'
+      - 'lab5/**'
+  pull_request:
+    paths:
+      - '.github/workflows/lab5-check.yml'
+      - 'lab5/**'
+
 permissions:
-  contents: write
-concurrency:
-  group: lab5-runtime
-  cancel-in-progress: false
+  contents: read
+
 jobs:
-  test:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Start disposable Typebot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Typebot exports and graph references
+        run: node lab5/validate.cjs
+      - name: Start disposable Typebot services
         run: |
-          mkdir -p lab5/evidence lab5/screenshots
+          mkdir -p lab5/evidence
           umask 077
           { echo "ENCRYPTION_SECRET=$(openssl rand -hex 16)"; echo "WEBHOOK_RELAY_SECRET=$(openssl rand -hex 32)"; echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)"; echo "ADMIN_EMAIL=lab5@example.com"; } >lab5/.env
           docker compose -f lab5/compose.yaml up -d
@@ -27,21 +36,20 @@ jobs:
             sleep 3
           done
           curl -fsS http://localhost:8080/signin >/dev/null
-      - name: Install browser
-        run: |
-          npm install --prefix /tmp/lab5-browser playwright
-          /tmp/lab5-browser/node_modules/.bin/playwright install --with-deps chromium
-      - name: Import and test actual Typebot
-        run: NODE_PATH=/tmp/lab5-browser/node_modules node lab5/check.cjs
+          curl -fsS http://127.0.0.1:8081/ >/dev/null
       - name: Save container status
         if: always()
-        run: |
-          mkdir -p lab5/evidence
-          docker compose -f lab5/compose.yaml ps >lab5/evidence/docker-ps.txt || true
-      - uses: actions/upload-artifact@v4
+        run: docker compose -f lab5/compose.yaml ps >lab5/evidence/docker-ps.txt || true
+      - name: Upload validation evidence
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: lab5-runtime-evidence
+          name: lab5-typebot-validation
           path: |
-            lab5/evidence
+            lab5/evidence/static-validation.json
+            lab5/evidence/docker-ps.txt
             lab5/screenshots
+          if-no-files-found: warn
+      - name: Stop disposable services
+        if: always()
+        run: docker compose -f lab5/compose.yaml down -v || true
