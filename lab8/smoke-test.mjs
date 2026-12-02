@@ -1,6 +1,6 @@
 "use strict";
 /* Live Xano smoke test. Set XANO_API_BASE_URL to the API group base URL. */
-const assert = require("node:assert/strict");
+import assert from "node:assert/strict";
 const rawBase = process.env.XANO_API_BASE_URL;
 if (!rawBase) { console.error("Set XANO_API_BASE_URL first. See lab8/docs/xano-setup.md."); process.exit(2); }
 const base = rawBase.replace(/\/+$/, "");
