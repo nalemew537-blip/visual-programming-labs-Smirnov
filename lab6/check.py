@@ -173,6 +173,45 @@ def test_block_xml():
     block_data.update({"block_count": len(blocks), "event": event, "logic": logic})
 run("Blockly XML connections implement the required greeting and empty-name logic", test_block_xml)
 
+def evaluate_expression(block, name_value):
+    block_type = block.attrib.get("type")
+    if block_type == "text":
+        field = direct_child(block, "field", "name", "TEXT")
+        require(field is not None, "text block has no TEXT field")
+        return field.text or ""
+    if block_type == "component_set_get":
+        mutation = direct_child(block, "mutation")
+        require(mutation is not None, "component getter mutation missing")
+        require(mutation.attrib.get("set_or_get") == "get", "expected a getter block")
+        require(mutation.attrib.get("instance_name") == "SmirnovName", "unexpected component getter")
+        require(mutation.attrib.get("property_name") == "Text", "expected Text property")
+        return name_value
+    if block_type == "text_join":
+        mutation = direct_child(block, "mutation")
+        require(mutation is not None, "text_join mutation missing")
+        count = int(mutation.attrib.get("items", "0"))
+        return "".join(
+            evaluate_expression(block_in(block, "ADD" + str(index), "value"), name_value)
+            for index in range(count)
+        )
+    raise AssertionError("Unsupported expression block in greeting: " + str(block_type))
+
+def evaluate_greeting(name_value):
+    logic = block_data["logic"]
+    condition = block_in(logic, "IF0", "value")
+    require(condition is not None and condition.attrib.get("type") == "text_isempty", "empty-name condition missing")
+    name_getter = block_in(condition, "VALUE", "value")
+    actual_name = evaluate_expression(name_getter, name_value)
+    branch_name = "DO0" if actual_name == "" else "ELSE"
+    setter = block_in(logic, branch_name, "statement")
+    require(setter is not None, "selected greeting branch is missing")
+    return evaluate_expression(block_in(setter, "VALUE", "value"), name_value)
+
+def test_greeting_examples():
+    require(evaluate_greeting("") == "Введите имя!", "empty-name path must show the validation message")
+    require(evaluate_greeting("Арсений") == "Привет, Арсений!", "non-empty path must build the greeting")
+run("Execute empty-name and non-empty-name cases from the actual Blockly graph", test_greeting_examples)
+
 summary = {
     "lab": "6 — Kodular",
     "scope": "AIA archive structure, component metadata and exact Blockly connection graph; no Kodular Creator import or device runtime",
