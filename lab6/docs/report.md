@@ -20,7 +20,7 @@ Screen1, Label, TextBox, Button, Click, if/else, text is empty, get/set Text, jo
 
 ## Автоматическая структурная проверка
 
-Добавлен check.py и GitHub Actions workflow. Последний запуск CI 02.12.2026 завершился успешно: **5/5 групп проверок**. [Результат GitHub Actions](https://github.com/nalemew-blip/visual-programming-labs-Smirnov/actions/runs/46811115065).
+Добавлен check.py и GitHub Actions workflow. Последний запуск CI 02.12.2026 завершился успешно: **5/5 групп проверок**. [Результат GitHub Actions](https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/46811115065).
 
 Проверяются:
 - целостность ZIP-архива и CRC;
