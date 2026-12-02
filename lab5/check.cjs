@@ -197,14 +197,14 @@ const record = (name, status, details) => {
     const shareCandidates = [shareBody, ...shareValues];
     let publicUrl;
     for (const candidate of shareCandidates) {
-      const matchUrl = String(candidate).match(/https?:\\/\\/[^\\s"'<>]*127\\.0\\.0\\.1:8081\\/([a-zA-Z0-9-]+)/);
+      const matchUrl = String(candidate).match(/https?:\/\/[^\s"'<>]*127\.0\.0\.1:8081\/([a-zA-Z0-9-]+)/);
       if (matchUrl) {
         publicUrl = viewer + "/" + matchUrl[1];
         break;
       }
     }
     if (!publicUrl) {
-      const publicIdMatch = shareBody.match(/(?:public id|publicId|ID)\\s*[:：]?\\s*([a-zA-Z0-9-]{8,})/i);
+      const publicIdMatch = shareBody.match(/(?:public id|publicId|ID)\s*[:：]?\s*([a-zA-Z0-9-]{8,})/i);
       if (publicIdMatch) publicUrl = viewer + "/" + publicIdMatch[1];
     }
     if (!publicUrl) {
