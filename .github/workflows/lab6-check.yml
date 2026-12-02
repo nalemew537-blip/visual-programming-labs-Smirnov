@@ -1,0 +1,34 @@
+name: Lab6 Kodular AIA structural validation
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/lab6-check.yml'
+      - 'lab6/**'
+  pull_request:
+    paths:
+      - '.github/workflows/lab6-check.yml'
+      - 'lab6/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate AIA archive, source and blocks
+        run: python lab6/check.py
+      - name: Upload validation result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab6-aia-validation
+          path: lab6/evidence/aia-validation.json
+          if-no-files-found: warn
