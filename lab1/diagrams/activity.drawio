@@ -14,13 +14,13 @@
         <mxCell id="validate" value="Проверить данные" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#263238;arcSize=35;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
           <mxGeometry x="225" y="162" width="270" height="46" as="geometry"/>
         </mxCell>
-        <mxCell id="valid" value="Данные корректны?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#263238;verticalLabelPosition=top;verticalAlign=bottom;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+        <mxCell id="valid" value="Данные корректны?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#263238;labelPosition=left;align=right;verticalAlign=middle;labelWidth=145;spacingRight=10;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
           <mxGeometry x="336" y="241" width="48" height="48" as="geometry"/>
         </mxCell>
         <mxCell id="charge" value="Провести оплату" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#263238;arcSize=35;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
           <mxGeometry x="225" y="322" width="270" height="46" as="geometry"/>
         </mxCell>
-        <mxCell id="success" value="Оплата успешна?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#263238;verticalLabelPosition=top;verticalAlign=bottom;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+        <mxCell id="success" value="Оплата успешна?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#263238;labelPosition=left;align=right;verticalAlign=middle;labelWidth=145;spacingRight=10;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
           <mxGeometry x="336" y="401" width="48" height="48" as="geometry"/>
         </mxCell>
         <mxCell id="error_merge" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#263238;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
