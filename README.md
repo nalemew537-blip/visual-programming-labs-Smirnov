@@ -1,21 +1,16 @@
-# Visual Programming Labs
+# Технологии визуального программирования
 
-Лабораторные работы по дисциплине «Технологии визуального программирования».
+Смирнов Арсений, группа СДП УИР 241.
 
-## Выполняемые работы
+| Работа | Отчёт | Демонстрация |
+|---|---|---|
+| 1. Git, BPMN, UML и Mermaid | [Markdown](lab1/report.md) · [Word](lab1/report.docx) | [Защита](lab1/DEFENSE.md) |
+| 2. Node-RED | [Markdown](lab2/docs/report.md) | [Защита](lab2/DEFENSE.md) |
+| 3. Bubble | [Markdown](lab3/docs/report.md) | [Защита](lab3/DEFENSE.md) |
+| 4. n8n | [Markdown](lab4/docs/report.md) | [Защита](lab4/DEFENSE.md) |
+| 5. Typebot | [Markdown](lab5/docs/report.md) | [Защита](lab5/DEFENSE.md) |
+| 6. Kodular | [Markdown](lab6/docs/report.md) | [Защита](lab6/DEFENSE.md) |
+| 7. Notion | [Markdown](lab7/docs/report.md) | [Защита](lab7/DEFENSE.md) |
+| 8. Xano | [Markdown](lab8/docs/report.md) | [Защита](lab8/DEFENSE.md) |
 
-- [Лабораторная работа №1](lab1/report.md) — моделирование процессов с Git, BPMN, UML и Mermaid.
-- [Лабораторная работа №2](lab2/docs/report.md) — Node-RED.
-- [Лабораторная работа №4](lab4/docs/report.md) — n8n.
-- [Лабораторная работа №5](lab5/docs/report.md) — Typebot.
-- [Лабораторная работа №6](lab6/docs/report.md) — Kodular.
-- [Лабораторная работа №7](lab7/docs/report.md) — Notion.
-- [Лабораторная работа №8](lab8/docs/report.md) — Xano.
-
-## Исключение из объёма
-
-Лабораторная работа №3 (Bubble) исключена из выполнения. Папка и материалы этой работы не являются частью актуального объёма сдачи.
-
-## Статус
-
-Отчёты содержат фактические результаты проверок и отдельно отмечают действия, которые ещё требуют проверки в интерфейсе соответствующей платформы. Наличие подготовленных файлов или успешной автоматической проверки не считается подтверждением ручного импорта и запуска в платформе.
+[Проверки и оставшиеся пункты](FINAL-CHECKLIST.md)
