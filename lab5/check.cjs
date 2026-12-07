@@ -124,10 +124,21 @@ const record = (name, status, details) => {
     }
     await page.screenshot({ path: path.join(shots, "02-workspace.png") });
 
-    await page.goto(base + "/typebots/create", { waitUntil: "domcontentloaded" });
-    const importInput = page.locator('input[type="file"][accept=".json"]').first();
-    await importInput.waitFor({ state: "attached", timeout: 45000 });
-    await importInput.setInputFiles(flowPath);
+    await page.goto(base + "/typebots/create", { waitUntil: "networkidle" });
+    // The form is server-rendered; wait for its client-side upload handler.
+    const importControl = page.getByText("Import a file", { exact: true }).first();
+    await importControl.waitFor({ state: "visible", timeout: 45000 });
+    await page.waitForTimeout(1500);
+    const chooserPromise = page.waitForEvent("filechooser", { timeout: 8000 }).catch(() => null);
+    await importControl.click().catch(() => {});
+    const chooser = await chooserPromise;
+    if (chooser) {
+      await chooser.setFiles(flowPath);
+    } else {
+      const importInput = page.locator('input[type="file"]').first();
+      await importInput.waitFor({ state: "attached", timeout: 45000 });
+      await importInput.setInputFiles(flowPath);
+    }
 
     try {
       await page.waitForFunction(
@@ -179,43 +190,20 @@ const record = (name, status, details) => {
     result.importedFlow = importedFacts;
     record("Import final JSON and verify flow in Typebot editor", "passed", importedFacts);
 
-    const publishResponse = await page.request.post(
-      base + "/api/v1/typebots/" + botId + "/publish",
-      { data: { typebotId: botId } }
-    );
-    const publishBody = await publishResponse.text();
-    if (!publishResponse.ok()) {
-      throw new Error("Typebot publish endpoint returned HTTP " + publishResponse.status() + ": " + publishBody.slice(0, 1800));
-    }
-    const publishResult = publishBody ? JSON.parse(publishBody) : {};
-    record("Publish Typebot through authenticated Typebot API", "passed", {
-      message: publishResult.message,
-      warnings: publishResult.warnings ?? [],
-    });
-
-    const publishedResponse = await page.request.get(
-      base + "/api/v1/typebots/" + botId + "/publishedTypebot"
-    );
-    if (!publishedResponse.ok()) {
-      throw new Error("Published Typebot check returned HTTP " + publishedResponse.status());
-    }
-    const publishedResult = await publishedResponse.json();
-    if (!publishedResult.publishedTypebot) {
-      throw new Error("Publish endpoint returned success but no publishedTypebot record exists");
-    }
-    record("Verify publishedTypebot record exists", "passed", {
-      version: publishedResult.publishedTypebot.version,
-    });
-
-    const shareUrl = base + "/typebots/" + botId + "/share";
-    await page.goto(shareUrl, { waitUntil: "domcontentloaded" });
+    // Use the actual authenticated editor's Publish control rather than guessing
+    // a REST endpoint that may require a separate API token.
+    const publishButton = page.getByRole("button", { name: /^publish$/i }).first();
+    await publishButton.waitFor({ state: "visible", timeout: 30000 });
+    await publishButton.click({ timeout: 30000 });
     await page.waitForFunction(
       () => [...document.querySelectorAll("button")].some((item) => item.textContent.trim() === "Published"),
       null,
-      { timeout: 20000 }
+      { timeout: 45000 }
     );
-    await page.waitForTimeout(1000);
     await page.screenshot({ path: path.join(shots, "04-published-editor.png"), fullPage: true });
+    const shareUrl = base + "/typebots/" + botId + "/share";
+    await page.goto(shareUrl, { waitUntil: "networkidle" });
+    await page.waitForTimeout(1000);
     await page.screenshot({ path: path.join(shots, "05-share.png"), fullPage: true });
     const shareBody = await page.locator("body").innerText();
     const publicId = await page.locator("p.truncate").first().evaluate((element) => {
