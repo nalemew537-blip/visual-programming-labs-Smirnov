@@ -5,8 +5,9 @@ on:
     paths:
       - '.github/workflows/lab4-check.yml'
       - 'lab4/check.cjs'
+      - 'lab4/check-schedule.py'
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: lab4-runtime
   cancel-in-progress: false
@@ -32,6 +33,12 @@ jobs:
           /tmp/lab4-browser/node_modules/.bin/playwright install --with-deps chromium
       - name: Create temporary owner import and run flows
         run: NODE_PATH=/tmp/lab4-browser/node_modules node lab4/check.cjs
+      - name: Reimport export and verify timer after restart
+        run: |
+          docker compose -f lab4/compose.yaml exec -T n8n n8n import:workflow --input=/data/n8n-export.json
+          docker compose -f lab4/compose.yaml exec -T n8n n8n publish:workflow --id=lab4workflow0006
+          docker compose -f lab4/compose.yaml restart n8n
+          sudo python3 lab4/check-schedule.py
       - name: Capture sanitized status
         if: always()
         run: |
@@ -44,14 +51,3 @@ jobs:
           path: |
             lab4/evidence
             lab4/screenshots
-      - name: Commit evidence
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lab4/evidence lab4/screenshots
-          if ! git diff --cached --quiet; then
-            git commit -m "Lab4: record genuine n8n runtime evidence"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi

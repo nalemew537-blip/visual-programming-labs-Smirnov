@@ -5,7 +5,7 @@ const compose=(args,opts={})=>cp.execFileSync("docker",["compose","-f","lab4/com
 const flows=fs.readdirSync("lab4/flows").filter(x=>x.endsWith(".json")).sort().map(x=>({file:x,w:JSON.parse(fs.readFileSync("lab4/flows/"+x))}));
 (async()=>{
  const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
- const page=await browser.newPage({viewport:{width:1600,height:1000}});
+ const page=await browser.newPage({viewport:{width:1920,height:1080}});
  const res=[];
  try{
   const password=crypto.randomBytes(24).toString("hex")+"A1!";
