@@ -36,6 +36,9 @@ API group: **Smirnov / СДП УИР 241**. Таблица: **smirnov_241_bookin
 | 7 | GET удалённой записи | 404 |
 | 8 | GET /smirnov_241_bookings/999999999 | 404 |
 | 9 | POST с duration_hours=0 | 400 |
+| 10 | POST с несуществующим studio_id | 400 |
+| 11 | PATCH несуществующей записи | 404 |
+| 12 | DELETE несуществующей записи | 404 |
 
 Автоматический smoke test после создания API: node lab8/smoke-test.mjs. Установите XANO_API_BASE_URL в base URL API group. Подробная инструкция — xano-setup.md.
 
