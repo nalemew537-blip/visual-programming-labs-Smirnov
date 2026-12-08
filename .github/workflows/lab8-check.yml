@@ -11,6 +11,10 @@ on:
       - '.github/workflows/lab8-check.yml'
       - 'lab8/**'
 
+concurrency:
+  group: lab8-validation
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
