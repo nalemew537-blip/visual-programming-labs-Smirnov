@@ -2,7 +2,7 @@
 
 1. Установить и запустить Docker Desktop: https://www.docker.com/products/docker-desktop/
 2. Скачать репозиторий через Code → Download ZIP и распаковать. Открыть PowerShell в папке lab2.
-3. Выполнить `powershell -ExecutionPolicy Bypass -File .\setup.ps1`. Скрипт объединяет 12 файлов при первом запуске, устанавливает node-red-dashboard 3.6.6 и node-red-contrib-telegrambot 19.0.5 и запускает контейнер. Существующий flows.json не перезаписывается.
+3. Выполнить `powershell -ExecutionPolicy Bypass -File .\setup.ps1`. Скрипт объединяет 12 файлов при первом запуске, устанавливает Node-RED 5.0.10, node-red-dashboard 3.6.6 и node-red-contrib-telegrambot 19.0.5 и запускает контейнер. Существующий flows.json не перезаписывается.
 4. Открыть http://localhost:1880. Используется Node-RED 5.0.10; Node.js внутри проверенного контейнера — v24.22.3. При необходимости импортировать отдельные JSON через Menu → Import. Нажать Deploy.
 5. Создать бота через BotFather: tvl_lab2_smirnov_bot (если занят, выбрать доступный username). Открыть конфигурацию Telegram bot и ввести токен локально. Не публиковать токен и credentials.
 6. Проверить потоки через Inject и Debug. В 01, 07, 09 установлен интервал 5 секунд. В 03 нажать обе кнопки.
