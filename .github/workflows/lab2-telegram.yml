@@ -23,8 +23,8 @@ jobs:
           mkdir -p lab2/evidence
           node lab2/check-telegram.cjs
           sudo chown -R 1000:1000 lab2/data
-          docker pull nodered/node-red:latest
-          docker run --rm -v "$PWD/lab2/data:/data" --entrypoint npm nodered/node-red:latest install --prefix /data node-red-contrib-telegrambot
+          docker pull nodered/node-red:5.0.10
+          docker run --rm -v "$PWD/lab2/data:/data" --entrypoint npm nodered/node-red:latest install --prefix /data --save-exact node-red-contrib-telegrambot@19.0.5
           docker compose -f lab2/compose.yaml up -d
           for i in $(seq 1 60); do
             if curl -fsS http://localhost:1880/ >/dev/null 2>&1; then break; fi
