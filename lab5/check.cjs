@@ -32,7 +32,7 @@ const record = (name, status, details) => {
     args: ["--no-sandbox"],
   });
   const context = await browser.newContext({
-    viewport: { width: 1600, height: 1000 },
+    viewport: { width: 1920, height: 1080 },
     locale: "en-US",
   });
   const page = await context.newPage();
@@ -125,21 +125,18 @@ const record = (name, status, details) => {
     await page.screenshot({ path: path.join(shots, "02-workspace.png") });
 
     await page.goto(base + "/typebots/create", { waitUntil: "networkidle" });
-    // The form is server-rendered; wait for its client-side upload handler.
-    const importControl = page.getByText("Import a file", { exact: true }).first();
-    await importControl.waitFor({ state: "visible", timeout: 45000 });
-    await page.waitForTimeout(1500);
-    const chooserPromise = page.waitForEvent("filechooser", { timeout: 8000 }).catch(() => null);
-    await importControl.click().catch(() => {});
-    const chooser = await chooserPromise;
-    if (chooser) {
-      await chooser.setFiles(flowPath);
+    // The file input belongs to the import form even when its label is hidden.
+    const input = page.locator('input[type="file"][accept*="json" i]');
+    if (await input.count() === 1) {
+      await input.setInputFiles(flowPath);
     } else {
-      const importInput = page.locator('input[type="file"]').first();
-      await importInput.waitFor({ state: "attached", timeout: 45000 });
-      await importInput.setInputFiles(flowPath);
+      const upload = page.getByRole("button", { name: /import a file/i });
+      const [chooser] = await Promise.all([
+        page.waitForEvent("filechooser"),
+        upload.click(),
+      ]);
+      await chooser.setFiles(flowPath);
     }
-
     try {
       await page.waitForFunction(
         () => /^\/typebots\/[^/]+\/edit\/?$/.test(window.location.pathname),
