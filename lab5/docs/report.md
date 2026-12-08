@@ -49,3 +49,5 @@ GET https://api.open-meteo.com/v1/forecast, latitude=53.6693, longitude=23.8131,
 [Результаты импорта и публикации](../evidence/publish-check.json)
 
 В [последующем прогоне CI](https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/47950828517) кнопка «Отправить» сработала: условная ветка «расписание» и альтернативная ветка прошли. В этом же прогоне Viewer не показал числовую температуру. Импорт и публикация прошли на временном стенде, а не по постоянно доступной ссылке.
+
+![Условная ветка «расписание» в опубликованном Viewer](../screenshots/06-viewer-schedule.png)

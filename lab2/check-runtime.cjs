@@ -1,4 +1,4 @@
-const {prepareEditor,showFlow}=require("./editor-capture.cjs");
+const {prepareEditor,showFlow,dismissWelcomeTour}=require("./editor-capture.cjs");
 const {chromium}=require("playwright");
 const fs=require("fs");
 const out="lab2/evidence";
@@ -24,6 +24,7 @@ const flows=fs.readdirSync("lab2/flows").filter(f=>f.endsWith(".json")).sort().m
     await page.waitForTimeout(file.includes("mqtt")||file.includes("dashboard")?6500:1200);
     if(file.includes("context")) { const counter=nodes.find(n=>n.type==="inject"); await page.request.post(base+"/inject/"+counter.id); await page.request.post(base+"/inject/"+counter.id); await page.waitForTimeout(700); }
     
+    await dismissWelcomeTour(page);
     await page.screenshot({path:out+"/"+file.replace("flow-","editor-").replace(".json",".png")});
    }catch(e){results.push({flow:file,error:String(e)});}
   }

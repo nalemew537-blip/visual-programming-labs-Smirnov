@@ -1,3 +1,15 @@
+async function dismissWelcomeTour(page, timeout = 1000) {
+    const tour = page.locator(".red-ui-tourGuide-popover").filter({ visible: true });
+    try {
+        await tour.first().waitFor({ state: "visible", timeout });
+    } catch (error) {
+        if (error.name !== "TimeoutError") throw error;
+        return;
+    }
+    await tour.first().getByRole("button", { name: "Close", exact: true }).first().click();
+    await tour.first().waitFor({ state: "hidden" });
+}
+
 async function prepareEditor(page, base) {
     await page.goto(base);
     await page.waitForFunction(() => window.RED?.settings?.set && RED.nodes?.workspace);
@@ -7,10 +19,7 @@ async function prepareEditor(page, base) {
     });
     await page.reload();
     await page.waitForFunction(() => window.RED?.nodes?.workspace?.("lab2-tab-01") && RED.debug?.clearMessageList);
-    const tour = page.locator(".red-ui-tourGuide-popover");
-    await tour.waitFor({state: "visible", timeout: 3500}).catch(() => {});
-    if (await tour.isVisible()) await page.keyboard.press("Escape");
-    await tour.waitFor({state: "hidden"});
+    await dismissWelcomeTour(page, 3500);
     const decline = page.getByText("No, do not enable notifications", {exact: true});
     if (await decline.isVisible()) await decline.click();
     await page.evaluate(() => {
@@ -31,4 +40,4 @@ async function showFlow(page, id) {
     await page.waitForTimeout(500);
 }
 
-module.exports = {prepareEditor, showFlow};
+module.exports = {prepareEditor, showFlow, dismissWelcomeTour};

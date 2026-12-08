@@ -252,10 +252,17 @@ const record = (name, status, details) => {
           await chat.getByText("Погода в Гродно", {exact:true}).last().click();
           await chat.getByText(/Температура в Гродно:/).waitFor();
           const answer = await chat.getByText(/Температура в Гродно:/).last().innerText();
-          if (!/Гродно:\s*[-−]?\d+(?:[.,]\d+)?\s*°C/.test(answer)) throw Error("Open-Meteo did not return a numeric temperature");
-          result.weatherAnswer = answer;
+          result.weatherAnswer = answer.trim().slice(0, 250);
+          if (!/Гродно:\s*[-−]?\d+(?:[.,]\d+)?\s*°C/.test(answer)) {
+            await chat.screenshot({
+              path: path.join(shots, "viewer-weather-failure.png"),
+              animations: "disabled",
+            });
+            record("Viewer weather", "failed", { answer: result.weatherAnswer });
+            throw Error("Typebot Viewer did not display a numeric Open-Meteo temperature");
+          }
         }
-        await chat.screenshot({path:path.join(shots,"viewer-"+scenario+".png")});
+        await chat.screenshot({path:path.join(shots,"viewer-"+scenario+".png"), animations:"disabled"});
         record("Viewer "+scenario, "passed");
       } finally {
         await guest.close();
