@@ -42,18 +42,32 @@
 
 ### Скриншоты
 
-- [Поток 1](../evidence/editor-01-inject-debug.png)
-- [Поток 2](../evidence/editor-02-function.png)
-- [Поток 3](../evidence/editor-03-switch.png)
-- [Поток 4](../evidence/editor-04-change.png)
-- [Поток 5](../evidence/editor-05-template.png)
-- [Поток 6](../evidence/editor-06-http-request.png)
-- [Поток 7](../evidence/editor-07-mqtt.png)
-- [Поток 8](../evidence/editor-08-endpoints.png)
-- [Поток 9](../evidence/editor-09-dashboard.png)
-- [Поток 10](../evidence/editor-10-telegram.png)
-- [Поток 11](../evidence/editor-11-files.png)
-- [Поток 12](../evidence/editor-12-context.png)
+Ниже — 12 схем из живого редактора Node-RED 5.0.10, 1920 × 1080, без приветственного окна. На этом стенде отдельно подтверждены локальные HTTP-ответы; MQTT и Telegram демонстрируются по предыдущим журналам и снимку реальной переписки, а не по новому локальному прогону.
+
+![Поток 1](../screenshots/01-inject-debug.png)
+
+![Поток 2](../screenshots/02-function.png)
+
+![Поток 3](../screenshots/03-switch.png)
+
+![Поток 4](../screenshots/04-change.png)
+
+![Поток 5](../screenshots/05-template.png)
+
+![Поток 6](../screenshots/06-http-request.png)
+
+![Поток 7](../screenshots/07-mqtt.png)
+
+![Поток 8](../screenshots/08-endpoints.png)
+
+![Поток 9](../screenshots/09-dashboard.png)
+
+![Поток 10](../screenshots/10-telegram.png)
+
+![Поток 11](../screenshots/11-files.png)
+
+![Поток 12](../screenshots/12-context.png)
+
 - [Dashboard](../evidence/dashboard.png)
 - [API text](../evidence/api-text.png), [API info](../evidence/api-info.png), [API items](../evidence/api-items.png), [400](../evidence/api-invalid.png), [404](../evidence/api-missing.png).
 
