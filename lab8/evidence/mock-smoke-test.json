@@ -1,7 +1,24 @@
 {
   "lab": "8 — Xano",
   "scope": "mock contract test only; does not connect to or verify a live Xano workspace",
-  "passed": 12,
-  "failed": 0,
+  "exitCode": 0,
+  "passed": true,
+  "smokeTest": {
+    "status": "passed",
+    "tests": [
+      {"test":"GET list","status":"passed","records":10},
+      {"test":"GET list filtered by status","status":"passed","records":4},
+      {"test":"GET by ID","status":"passed","id":1},
+      {"test":"POST rejects duration_hours=0","status":"passed"},
+      {"test":"POST rejects nonexistent studio reference","status":"passed"},
+      {"test":"PATCH missing ID returns 404","status":"passed"},
+      {"test":"DELETE missing ID returns 404","status":"passed"},
+      {"test":"POST create","status":"passed","id":11},
+      {"test":"PATCH update","status":"passed","id":11},
+      {"test":"DELETE","status":"passed","id":11},
+      {"test":"GET after DELETE returns 404","status":"passed"},
+      {"test":"GET missing ID returns 404","status":"passed"}
+    ]
+  },
   "run": "https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/48173516211"
 }
