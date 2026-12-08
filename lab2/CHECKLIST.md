@@ -2,7 +2,7 @@
 
 | Требование базовой части | Состояние и подтверждение |
 |---|---|
-| Docker, порт 1880, host volume /data, версии Node.js и Node-RED | Compose, журнал запуска, снимок версии. |
+| Docker, порт 1880, host volume /data, версии Node.js и Node-RED | Compose с Node-RED 5.0.10; последний GitHub Actions 48171899605 подтвердил Node.js v24.22.3, Node-RED v5.0.10, Dashboard 3.6.6 и Telegram node 19.0.5. |
 | Отдельные пронумерованные JSON, фамилия и группа; минимум четыре коммита | 12 файлов в flows. Подтверждено 22 коммитами в истории GitHub. |
 | 01–03: Inject с topic и интервалом 5 секунд, полный Debug; JS с условием, циклом, массивом и объектом; два выхода Switch | Потоки 01–03; runtime.log подтверждает вывод high и low, скриншоты редактора сохранены. |
 | 04–06: Change задаёт topic, время и payload; Mustache получает объект; открытый HTTP API возвращает JSON | Потоки 04–06; runtime.log подтверждает timestamp, Mustache-строку и JSON публичного API. |
