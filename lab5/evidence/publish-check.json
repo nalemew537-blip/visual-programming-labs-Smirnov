@@ -1,0 +1,66 @@
+{
+  "lab": "5 — Typebot",
+  "target": "disposable self-hosted Typebot instance in GitHub Actions",
+  "checks": [
+    {
+      "name": "Register and authenticate local owner",
+      "status": "passed"
+    },
+    {
+      "name": "Import final JSON and verify flow in Typebot editor",
+      "status": "passed",
+      "details": {
+        "editorTitle": "lab5-smirnov-bot — СДП УИР 241",
+        "expectedGroupsVisible": [
+          "Приветствие",
+          "Меню",
+          "Погода",
+          "Другой вопрос",
+          "Расписание"
+        ],
+        "variablesVisible": [
+          "Имя",
+          "Температура",
+          "СДП УИР 241"
+        ],
+        "conditionAndWebhookContentVisible": true
+      }
+    },
+    {
+      "name": "Publish Typebot and obtain viewer URL",
+      "status": "passed",
+      "details": {
+        "publicUrl": "http://127.0.0.1:8081/lab5-smirnov-bot-241-3cv3a9d"
+      }
+    }
+  ],
+  "apiErrors": [],
+  "pageErrors": [
+    "Loading the image 'http://127.0.0.1:8081/site-preview.jpeg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked.",
+    "Loading the image 'http://127.0.0.1:8081/favicon.svg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked.",
+    "Loading the image 'http://127.0.0.1:8081/site-preview.jpeg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked.",
+    "Loading the image 'http://127.0.0.1:8081/favicon.svg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked.",
+    "Loading the image 'http://127.0.0.1:8081/site-preview.jpeg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked.",
+    "Loading the image 'http://127.0.0.1:8081/favicon.svg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked."
+  ],
+  "botId": "v9oameeuwebyv525s3cv3a9d",
+  "importedFlow": {
+    "editorTitle": "lab5-smirnov-bot — СДП УИР 241",
+    "expectedGroupsVisible": [
+      "Приветствие",
+      "Меню",
+      "Погода",
+      "Другой вопрос",
+      "Расписание"
+    ],
+    "variablesVisible": [
+      "Имя",
+      "Температура",
+      "СДП УИР 241"
+    ],
+    "conditionAndWebhookContentVisible": true
+  },
+  "localViewerUrl": "http://127.0.0.1:8081/lab5-smirnov-bot-241-3cv3a9d",
+  "status": "failed",
+  "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByText(/Для актуального расписания/) to be visible\n"
+}

@@ -225,7 +225,7 @@ const record = (name, status, details) => {
     const questionInput = page.locator('textarea, input[type="text"]').last();
     await questionInput.waitFor({ state: "visible", timeout: 20000 });
     await questionInput.fill("расписание");
-    await questionInput.press("Enter");
+    await page.getByRole("button", {name: "Отправить", exact: true}).last().click();
     await page.getByText(/Для актуального расписания/).waitFor({ timeout: 30000 });
     await page.screenshot({ path: path.join(shots, "06-viewer-condition.png"), fullPage: true });
     record("Viewer greeting and condition branch", "passed", {
@@ -234,6 +234,33 @@ const record = (name, status, details) => {
       branch: "Расписание",
     });
 
+    // Start fresh viewer sessions so prior answers cannot select a branch.
+    for (const scenario of ["fallback", "weather"]) {
+      const guest = await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1.5});
+      try {
+        const chat = await guest.newPage();
+        await chat.goto(publicUrl);
+        const input = chat.locator('input[type="text"], textarea').first();
+        await input.fill("Анна");
+        await input.press("Enter");
+        if (scenario === "fallback") {
+          await chat.getByText("Другой вопрос", {exact:true}).last().click();
+          await chat.locator("textarea").last().fill("Как подготовить отчёт?");
+          await chat.getByRole("button", {name:"Отправить", exact:true}).last().click();
+          await chat.getByText(/Спасибо за вопрос!/).waitFor();
+        } else {
+          await chat.getByText("Погода в Гродно", {exact:true}).last().click();
+          await chat.getByText(/Температура в Гродно:/).waitFor();
+          const answer = await chat.getByText(/Температура в Гродно:/).last().innerText();
+          if (!/Гродно:\s*[-−]?\d+(?:[.,]\d+)?\s*°C/.test(answer)) throw Error("Open-Meteo did not return a numeric temperature");
+          result.weatherAnswer = answer;
+        }
+        await chat.screenshot({path:path.join(shots,"viewer-"+scenario+".png")});
+        record("Viewer "+scenario, "passed");
+      } finally {
+        await guest.close();
+      }
+    }
     result.status = "passed";
   } catch (error) {
     result.status = "failed";
