@@ -1,3 +1,83 @@
 {
-  "error": "Login failed"
+  "lab": "5 — Typebot",
+  "target": "disposable self-hosted Typebot instance in GitHub Actions",
+  "checks": [
+    {
+      "name": "Register and authenticate local owner",
+      "status": "passed"
+    },
+    {
+      "name": "Import final JSON and verify flow in Typebot editor",
+      "status": "passed",
+      "details": {
+        "editorTitle": "lab5-smirnov-bot — СДП УИР 241",
+        "expectedGroupsVisible": [
+          "Приветствие",
+          "Меню",
+          "Погода",
+          "Другой вопрос",
+          "Расписание"
+        ],
+        "variablesVisible": [
+          "Имя",
+          "Температура",
+          "СДП УИР 241"
+        ],
+        "conditionAndWebhookContentVisible": true
+      }
+    },
+    {
+      "name": "Publish Typebot and obtain viewer URL",
+      "status": "passed",
+      "details": {
+        "publicUrl": "http://127.0.0.1:8081/lab5-smirnov-bot-241-eke4s9x"
+      }
+    },
+    {
+      "name": "Viewer greeting and condition branch",
+      "status": "passed",
+      "details": {
+        "nameEntered": "Арсений",
+        "question": "расписание",
+        "branch": "Расписание"
+      }
+    },
+    {
+      "name": "Viewer fallback",
+      "status": "passed"
+    },
+    {
+      "name": "Viewer weather",
+      "status": "passed"
+    }
+  ],
+  "apiErrors": [],
+  "pageErrors": [
+    "Loading the image 'http://127.0.0.1:8081/site-preview.jpeg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked.",
+    "Loading the image 'http://127.0.0.1:8081/favicon.svg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked.",
+    "Loading the image 'http://127.0.0.1:8081/site-preview.jpeg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked.",
+    "Loading the image 'http://127.0.0.1:8081/favicon.svg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked.",
+    "Loading the image 'http://127.0.0.1:8081/site-preview.jpeg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked.",
+    "Loading the image 'http://127.0.0.1:8081/favicon.svg' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https:\". The action has been blocked."
+  ],
+  "botId": "qajqbjkazw6uhqqnyeke4s9x",
+  "importedFlow": {
+    "editorTitle": "lab5-smirnov-bot — СДП УИР 241",
+    "expectedGroupsVisible": [
+      "Приветствие",
+      "Меню",
+      "Погода",
+      "Другой вопрос",
+      "Расписание"
+    ],
+    "variablesVisible": [
+      "Имя",
+      "Температура",
+      "СДП УИР 241"
+    ],
+    "conditionAndWebhookContentVisible": true
+  },
+  "localViewerUrl": "http://127.0.0.1:8081/lab5-smirnov-bot-241-eke4s9x",
+  "weatherAnswer": "Температура в Гродно: 1.7 °C (если значение пустое, сервис временно недоступен).",
+  "status": "passed"
 }

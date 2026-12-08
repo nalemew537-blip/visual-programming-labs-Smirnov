@@ -60,3 +60,4 @@ GET https://api.open-meteo.com/v1/forecast, latitude=53.6693, longitude=23.8131,
 
 ![Ответ на произвольный вопрос](../screenshots/viewer-fallback.png)
 В [итоговом прогоне](https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/48056512179) после исправления проверки прошёл полный сценарий в Viewer, включая вывод числовой температуры.
+В успешном запуске 48056512179 прошли шесть проверок. В отдельной сессии я ввёл имя Анна и выбрал погоду. Viewer вернул 1,7 °C. [Журнал проверок и точный текст ответа](../evidence/results.json).
