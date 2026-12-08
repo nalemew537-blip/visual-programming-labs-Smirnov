@@ -40,7 +40,7 @@ for(const {file,w} of flows){
   const auth=await page.request.post(base+"/rest/login",{data:{emailOrLdapLoginId:email,password}});
   res.push({login:auth.status()});
   // Import using the official CLI, keeping credentials in the disposable container only.
-  fs.writeFileSync("lab4/data/redis-credential.json",JSON.stringify([{id:"lab4redis0000001",name:"Lab4 Redis Smirnov",type:"redis",data:{host:"redis",port:6379,database:0,password:"",ssl:false}}]));
+  fs.writeFileSync("lab4/data/redis-credential.json",JSON.stringify([{id:"lab4redis0000001",name:"Lab4 Redis Smirnov",type:"redis",data:{host:"host.docker.internal",port:6379,database:0,password:"",ssl:false}}]));
   compose(["exec","-T","n8n","n8n","import:credentials","--input=/data/redis-credential.json"]);
   fs.unlinkSync("lab4/data/redis-credential.json");
   compose(["exec","-T","n8n","n8n","import:workflow","--separate","--input=/imports"]);
