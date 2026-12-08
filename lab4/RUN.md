@@ -38,13 +38,13 @@ docker compose exec redis redis-cli PING
 8. `flow-10-redis.json` — Redis DELETE, GET и проверка отсутствия ключа.
 
 В workflow 09 и 10 назначь Redis credentials:
-- Host: `redis`
+- Host: `host.docker.internal`
 - Port: `6379`
 - Database: `0`
 - Password: пусто
 - SSL: выключено
 
-Это соединение внутри изолированной сети Compose. Не открывай Redis порт в интернет и не публикуй секреты.
+Это соответствует адресу из методички. Порт 6379 опубликован для связи через host-gateway; не открывай Redis в публичный интернет и ограничь входящие подключения firewall.
 
 ## 4. Демонстрация
 
