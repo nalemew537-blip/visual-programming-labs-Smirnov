@@ -212,6 +212,66 @@ def test_greeting_examples():
     require(evaluate_greeting("Арсений") == "Привет, Арсений!", "non-empty path must build the greeting")
 run("Execute empty-name and non-empty-name cases from the actual Blockly graph", test_greeting_examples)
 
+creator_archive_path = ROOT / "exports" / "lab6-smirnov-creator.aia"
+def test_creator_archive():
+    require(creator_archive_path.exists(), "Kodular Creator export is missing")
+    with ZipFile(creator_archive_path) as zf:
+        bad = zf.testzip()
+        require(bad is None, "Creator export ZIP CRC check failed at " + str(bad))
+        names = zf.namelist()
+        def find_creator_suffix(suffix):
+            matches = [name for name in names if name.endswith(suffix)]
+            require(len(matches) == 1, "Creator export expected exactly one " + suffix + ", found: " + repr(matches))
+            return matches[0]
+        props_text = zf.read(find_creator_suffix("project.properties")).decode("utf-8")
+        scm_text = zf.read(find_creator_suffix("Screen1.scm")).decode("utf-8")
+        bky_text = zf.read(find_creator_suffix("Screen1.bky")).decode("utf-8")
+        props = dict(line.split("=", 1) for line in props_text.splitlines() if "=" in line)
+        require(props.get("name") == "lab6_smirnov", "Creator export project name mismatch")
+        require(props.get("main") == "io.kodular.nalemew537.lab6_smirnov.Screen1", "Creator export main Screen1 class mismatch")
+        require(props.get("aname") == "Smirnov Hello", "Creator export app name mismatch")
+        raw = scm_text.split("$JSON", 1)[1].split("|#", 1)[0].strip()
+        scm = json.loads(raw)
+        form = scm["Properties"]
+        components = form.get("$Components", [])
+        names_by_component = {item.get("$Name"): item for item in components}
+        require(form.get("$Name") == "Screen1", "Creator export Screen1 form missing")
+        require(form.get("Title") == "Приветствие", "Creator export screen title mismatch")
+        expected = {"SmirnovTitle": "Label", "SmirnovName": "TextBox", "SmirnovHello": "Button", "SmirnovResult": "Label", "SmirnovGroup": "Label"}
+        require(len(components) == 5, "Creator export must contain five UI components")
+        for component_name, component_type in expected.items():
+            require(names_by_component.get(component_name, {}).get("$Type") == component_type, component_name + " missing from Creator export")
+        require(names_by_component["SmirnovName"].get("Hint") == "Ваше имя", "Creator export TextBox hint mismatch")
+        require(names_by_component["SmirnovGroup"].get("Text") == "Smirnov / СДП УИР 241", "Creator export surname/group label mismatch")
+        root = ET.fromstring(bky_text)
+        blocks = [node for node in root.iter() if local_name(node.tag) == "block"]
+        require(len(blocks) == 11, "Creator export must contain exactly 11 Blockly blocks, found " + str(len(blocks)))
+        block_ids = [block.attrib.get("id") for block in blocks]
+        require(all(block_ids) and len(set(block_ids)) == len(block_ids), "Creator export Blockly IDs must be unique")
+        event = next((block for block in blocks if block.attrib.get("type") == "component_event"), None)
+        require(event is not None, "Creator export Button Click event missing")
+        event_mutation = direct_child(event, "mutation")
+        require(event_mutation is not None and event_mutation.attrib.get("instance_name") == "SmirnovHello" and event_mutation.attrib.get("event_name") == "Click", "Creator export Click event is attached incorrectly")
+        logic = block_in(event, "DO", "statement")
+        require(logic is not None and logic.attrib.get("type") == "controls_if", "Creator export Click event must connect to if/else")
+        if_mutation = direct_child(logic, "mutation")
+        require(if_mutation is not None and if_mutation.attrib.get("else") == "1", "Creator export if block must contain ELSE")
+        empty_check = block_in(logic, "IF0", "value")
+        require(empty_check is not None and empty_check.attrib.get("type") == "text_isempty", "Creator export must test empty TextBox.Text")
+        empty_branch = block_in(logic, "DO0", "statement")
+        greeting_branch = block_in(logic, "ELSE", "statement")
+        require(empty_branch is not None and greeting_branch is not None, "Creator export must connect both if/else branches")
+        empty_message = block_in(empty_branch, "VALUE", "value")
+        require(empty_message is not None and empty_message.attrib.get("type") == "text", "Creator export empty-name message is missing")
+        empty_field = direct_child(empty_message, "field", "name", "TEXT")
+        require(empty_field is not None and empty_field.text == "Введите имя!", "Creator export empty-name message mismatch")
+        join = block_in(greeting_branch, "VALUE", "value")
+        require(join is not None and join.attrib.get("type") == "text_join", "Creator export greeting must use text_join")
+        join_mutation = direct_child(join, "mutation")
+        require(join_mutation is not None and join_mutation.attrib.get("items") == "3", "Creator export greeting join must have three parts")
+        require(direct_child(root, "yacodeblocks") is not None, "Creator export yacodeblocks metadata missing")
+run("Kodular Creator export passes CRC and contains the five-component, 11-block greeting app", test_creator_archive)
+
 summary = {
     "lab": "6 — Kodular",
     "scope": "AIA archive structure, component metadata and exact Blockly connection graph; no Kodular Creator import or device runtime",
