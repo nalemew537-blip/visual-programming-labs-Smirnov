@@ -21,4 +21,4 @@ curl.exe -i "http://localhost:1880/api/items?id=abc"
 curl.exe -i "http://localhost:1880/api/items?id=99"
 ```
 
-Примеры ответов приведены по коду Function. Фактические запросы к работающему контейнеру ещё не выполнены.
+Фактические ответы получены в браузерной проверке работающего Node-RED и сохранены в `evidence/browser-results.json`: `/api/text` — HTTP 200 и `Hello from Smirnov`; `/api/info` — HTTP 200 и JSON `{"student":"Smirnov","lab":2}`; `/api/items?id=1` — HTTP 200 и запись Book; `id=abc` — HTTP 400; `id=99` — HTTP 404. Скриншоты ответов лежат в `evidence/`.
