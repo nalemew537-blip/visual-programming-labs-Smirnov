@@ -45,6 +45,21 @@ function assertOkEnvelope(result, expectedStatus) {
     assert.equal(invalid.status, 400, "duration_hours=0 must return HTTP 400");
     tests.push({ test: "POST rejects duration_hours=0", status: "passed" });
 
+    const invalidReference = await request(collectionUrl, "POST", {
+      title: "Invalid reference test", studio_id: 999999, equipment_id: 1,
+      start_at: Date.now() + 86400000, duration_hours: 1, status: "planned", paid: false
+    });
+    assert.equal(invalidReference.status, 400, "nonexistent Table Reference must return HTTP 400");
+    tests.push({ test: "POST rejects nonexistent studio reference", status: "passed" });
+
+    const missingPatch = await request(collectionUrl + "/999999999", "PATCH", { status: "confirmed" });
+    assert.equal(missingPatch.status, 404, "PATCH of missing record must return HTTP 404");
+    tests.push({ test: "PATCH missing ID returns 404", status: "passed" });
+
+    const missingDelete = await request(collectionUrl + "/999999999", "DELETE");
+    assert.equal(missingDelete.status, 404, "DELETE of missing record must return HTTP 404");
+    tests.push({ test: "DELETE missing ID returns 404", status: "passed" });
+
     const created = await request(collectionUrl, "POST", {
       title: "Smoke test " + new Date().toISOString(), studio_id: 1, equipment_id: 1,
       start_at: Date.now() + 172800000, duration_hours: 1, status: "planned", paid: false
