@@ -16,6 +16,10 @@
 
 [Исходник BPMN](diagrams/process.bpmn)
 
+Я также открыл сохранённый XML в demo.bpmn.io и проверил обе ветви отказа и параллельные действия после оплаты.
+
+![Бронирование в редакторе BPMN.io](screenshots/bpmn-io.png)
+
 ### UML Activity
 
 ![UML Activity](diagrams/activity-uml.png)
