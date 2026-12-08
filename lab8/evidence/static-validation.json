@@ -4,5 +4,17 @@
   "scope": "static project assets only; no live Xano workspace or endpoint was contacted",
   "passed": 10,
   "failed": 0,
+  "results": [
+    {"name":"CSV files contain 10 records each","status":"passed"},
+    {"name":"CSV data matches seed.json exactly","status":"passed"},
+    {"name":"Primary IDs are unique positive integers","status":"passed"},
+    {"name":"All booking references resolve","status":"passed"},
+    {"name":"Field values satisfy the declared model","status":"passed"},
+    {"name":"Documented status distribution and sample record are correct","status":"passed"},
+    {"name":"OpenAPI 3 contract defines all five CRUD operations","status":"passed"},
+    {"name":"OpenAPI path parameter and PATCH body are correctly specified","status":"passed"},
+    {"name":"CSV headers match the three-table schema","status":"passed"},
+    {"name":"Documentation distinguishes the contract from a live Xano deployment","status":"passed"}
+  ],
   "run": "https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/48173516211"
 }
