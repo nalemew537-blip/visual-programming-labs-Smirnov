@@ -11,7 +11,7 @@ if (-not (Test-Path "data/flows.json")) {
 }
 docker compose up -d
 if ($LASTEXITCODE -ne 0) { throw "Docker start failed" }
-docker exec -w /data smirnov-node-red npm install node-red-dashboard node-red-contrib-telegrambot
+docker exec -w /data smirnov-node-red npm install --save-exact node-red-dashboard@3.6.6 node-red-contrib-telegrambot@19.0.5
 if ($LASTEXITCODE -ne 0) { throw "Node installation failed" }
 docker compose restart
 if ($LASTEXITCODE -ne 0) { throw "Docker restart failed" }
