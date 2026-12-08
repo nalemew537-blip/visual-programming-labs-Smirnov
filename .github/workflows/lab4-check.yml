@@ -6,6 +6,7 @@ on:
       - '.github/workflows/lab4-check.yml'
       - 'lab4/check.cjs'
       - 'lab4/check-schedule.py'
+      - 'lab4/**'
 permissions:
   contents: read
 concurrency:
