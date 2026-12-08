@@ -6,7 +6,7 @@
 
 ## Демонстрация
 
-Из lab4 запусти `docker compose up -d`, открой http://localhost:5678. Импортируй JSON из flows. Выполни 01–05 через Execute workflow, открой Output последнего узла. На 03 открой оба выхода IF. Для 06 опубликуй workflow и дождись новой записи в Executions без ручного запуска. Выполни 09, затем 10. Между ними выполни `docker compose exec redis redis-cli GET smirnov`, после 10 — `docker compose exec redis redis-cli EXISTS smirnov`.
+Из lab4 запусти `docker compose up -d`, открой http://localhost:5678. Импортируй JSON из flows. Выполни 01–05 через Execute workflow, открой Output последнего узла. На 03 открой оба выхода IF. Для 06 опубликуй workflow и дождись новой записи в Executions без ручного запуска. Redis credentials: Host host.docker.internal, Port 6379, Database 0. Выполни 09, затем 10. Между ними выполни `docker compose exec redis redis-cli GET smirnov`, после 10 — `docker compose exec redis redis-cli EXISTS smirnov`.
 
 История работы из корня репозитория — `git log --oneline -- lab4`.
 
