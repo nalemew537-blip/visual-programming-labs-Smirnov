@@ -8,7 +8,7 @@
 
 ## Установка
 
-Docker Compose: образ n8nio/n8n, порт 5678, два bind volume (`/home/node/.n8n` и `/data`), Redis 7, порт 6379, часовой пояс Europe/Minsk. В браузере открыть http://localhost:5678 и зарегистрировать локального владельца. Для запуска: `docker compose up -d` в lab4. Локальные каталоги state и data создать до запуска. После запуска импортировать отдельные JSON через меню Import from File. Создать Redis credentials и выбрать их в двух Redis workflow; в Compose host = redis, port = 6379.
+Docker Compose: закреплённый образ n8nio/n8n:2.49.5, порт 5678, два bind volume (`/home/node/.n8n` и `/data`), Redis 7.4.12, порт 6379, часовой пояс Europe/Minsk. В браузере открыть http://localhost:5678 и зарегистрировать локального владельца. Для запуска: `docker compose up -d` в lab4. Локальные каталоги state и data создать до запуска. После запуска импортировать отдельные JSON через меню Import from File. Создать Redis credentials и выбрать их в двух Redis workflow; в Compose host = redis, port = 6379.
 
 ## Workflow
 
@@ -27,13 +27,15 @@ Docker Compose: образ n8nio/n8n, порт 5678, два bind volume (`/home/
 
 ## AI-промпты
 
+В текущем комплекте отчёта сохранены краткие описания задач, но не дословные запросы и ответы генеративной модели. Если методичка требует именно дословные промпты, их нужно восстановить из истории работы и сохранить отдельно; приведённые ниже формулировки нельзя выдавать за дословные запросы, если они не совпадают с фактически использованными:
+
 - Подготовить JavaScript Code node с массивом, циклом, условием и объектом.
 - Собрать IF workflow с двумя ветками.
 - Подготовить Redis SET/GET и DELETE с проверкой отсутствия ключа.
 
 ## Проверка и скриншоты
 
-Исходники подготовлены в формате импорта n8n. Первый реальный запуск Docker подтвердил n8n 2.49.5 и Redis 7.4.12, а также успешную регистрацию владельца и вход (HTTP 200). [Версия n8n](../evidence/n8n-version.txt), [версия Redis](../evidence/redis-version.txt), [результаты](../evidence/results.json). Права доступа исправлены. Повторный запуск подтвердил импорт всех восьми workflow и их повторный [экспорт из n8n](../evidence/n8n-export.json). Получены [снимки редактора](../screenshots/). Повторный тест через Execute успешно завершён: все восемь workflow имеют статус success. Redis GET вернул Smirnov / СДП УИР 241, после DELETE команда EXISTS вернула 0. [Фактические результаты](../evidence/results.json), [скриншоты](../screenshots/). После повторного импорта экспорта и перезапуска n8n отдельно подтверждён автоматический запуск Schedule Trigger: выполнение №9 для `lab4workflow0006` завершилось со статусом `success` и режимом `trigger`, без кнопки Execute ([JSON результата](../evidence/scheduled-execution.json), [прогон GitHub Actions](https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/47950056985)).
+Исходники подготовлены в формате импорта n8n. Первый реальный запуск Docker подтвердил n8n 2.49.5 и Redis 7.4.12, а также успешную регистрацию владельца и вход (HTTP 200). [Версия n8n](../evidence/n8n-version.txt), [версия Redis](../evidence/redis-version.txt), [результаты](../evidence/results.json). Права доступа исправлены. Повторный запуск подтвердил импорт всех восьми workflow и их повторный [экспорт из n8n](../evidence/n8n-export.json). Получены [снимки редактора](../screenshots/). В CI каждый workflow запускается через редактор n8n, после чего проверяется сохранённая запись execution со статусом success; все восемь workflow завершились успешно. Redis GET вернул Smirnov / СДП УИР 241, после DELETE команда EXISTS вернула 0. [Фактические результаты](../evidence/results.json), [скриншоты](../screenshots/). После повторного импорта экспорта и перезапуска n8n отдельно подтверждён автоматический запуск Schedule Trigger: выполнение №9 для `lab4workflow0006` завершилось со статусом `success` и режимом `trigger`, без кнопки Execute ([JSON результата](../evidence/scheduled-execution.json), [прогон GitHub Actions](https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/47950056985)).
 
 ## Выполнение в редакторе
 
