@@ -76,3 +76,20 @@
 ## Вывод
 
 При подготовке потоков рассмотрены способы передачи и преобразования сообщений, ветвления, работы с HTTP, MQTT и контекстом. Разделение потоков на JSON-файлы упрощает импорт и отслеживание изменений в Git. Запуск контейнера и проверка HTTP-запросов подтвердили работоспособность соответствующих частей проекта. Работа Telegram-бота подтверждена реальной перепиской и журналом отправки.
+
+
+![dashboard](../screenshots/dashboard.png)
+
+![api-text](../screenshots/api-text.png)
+
+![api-info](../screenshots/api-info.png)
+
+![api-items](../screenshots/api-items.png)
+
+![api-invalid](../screenshots/api-invalid.png)
+
+![api-missing](../screenshots/api-missing.png)
+
+![file-after-restart](../screenshots/file-after-restart.png)
+
+![Ответы бота в Telegram](../screenshots/telegram-chat.webp)

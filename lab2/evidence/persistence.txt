@@ -1,10 +1,10 @@
 POST write inject
 OKBefore restart:
-{"student":"Smirnov","group":"СДП УИР 241","timestamp":"2026-11-24T23:33:47.993Z"}
+{"student":"Smirnov","group":"СДП УИР 241","timestamp":"2026-12-08T01:30:15.818Z"}
  Container smirnov-node-red Restarting 
  Container smirnov-node-red Started 
 curl: (56) Recv failure: Connection reset by peer
 After restart:
-{"student":"Smirnov","group":"СДП УИР 241","timestamp":"2026-11-24T23:33:47.993Z"}
+{"student":"Smirnov","group":"СДП УИР 241","timestamp":"2026-12-08T01:30:15.818Z"}
 PASS: file content identical after restart
 OKPASS: read inject accepted
