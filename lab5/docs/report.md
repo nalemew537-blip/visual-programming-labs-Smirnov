@@ -59,3 +59,4 @@ GET https://api.open-meteo.com/v1/forecast, latitude=53.6693, longitude=23.8131,
 ![Значение 1,2 °C в диалоге Typebot](../screenshots/viewer-weather.png)
 
 ![Ответ на произвольный вопрос](../screenshots/viewer-fallback.png)
+В [итоговом прогоне](https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/48056512179) после исправления проверки прошёл полный сценарий в Viewer, включая вывод числовой температуры.
