@@ -3,6 +3,30 @@ const fs=require("fs"),cp=require("child_process"),crypto=require("crypto");
 const base="http://localhost:5678",evidence="lab4/evidence",shots="lab4/screenshots";
 const compose=(args,opts={})=>cp.execFileSync("docker",["compose","-f","lab4/compose.yaml",...args],{encoding:"utf8",timeout:120000,...opts});
 const flows=fs.readdirSync("lab4/flows").filter(x=>x.endsWith(".json")).sort().map(x=>({file:x,w:JSON.parse(fs.readFileSync("lab4/flows/"+x))}));
+const expected = {
+ "flow-01-manual-set.json":["n8n-nodes-base.manualTrigger","n8n-nodes-base.set","n8n-nodes-base.code"],
+ "flow-02-code.json":["n8n-nodes-base.manualTrigger","n8n-nodes-base.code","n8n-nodes-base.noOp"],
+ "flow-03-if.json":["n8n-nodes-base.manualTrigger","n8n-nodes-base.code","n8n-nodes-base.if","n8n-nodes-base.noOp","n8n-nodes-base.noOp"],
+ "flow-04-set.json":["n8n-nodes-base.manualTrigger","n8n-nodes-base.set","n8n-nodes-base.code"],
+ "flow-05-http.json":["n8n-nodes-base.manualTrigger","n8n-nodes-base.httpRequest","n8n-nodes-base.code"],
+ "flow-06-schedule.json":["n8n-nodes-base.scheduleTrigger","n8n-nodes-base.code"],
+ "flow-09-redis.json":["n8n-nodes-base.manualTrigger","n8n-nodes-base.redis","n8n-nodes-base.redis"],
+ "flow-10-redis.json":["n8n-nodes-base.manualTrigger","n8n-nodes-base.redis","n8n-nodes-base.redis","n8n-nodes-base.code"]
+};
+const actualFiles=flows.map(x=>x.file).sort();
+if(JSON.stringify(actualFiles)!==JSON.stringify(Object.keys(expected).sort()))throw Error("Expected exactly eight lab4 workflows; found "+actualFiles.join(", "));
+for(const {file,w} of flows){
+ const types=w.nodes.map(n=>n.type).sort(),wanted=expected[file].slice().sort();
+ if(JSON.stringify(types)!==JSON.stringify(wanted))throw Error(file+" node types mismatch: "+types.join(", "));
+ if(!w.id||new Set(w.nodes.map(n=>n.id)).size!==w.nodes.length)throw Error(file+" has missing or duplicate node IDs");
+ const nodeNames=new Set(w.nodes.map(n=>n.name));
+ if(nodeNames.size!==w.nodes.length)throw Error(file+" has duplicate node names");
+ if(!JSON.stringify(w).includes("Smirnov")||!JSON.stringify(w).includes("СДП УИР 241"))throw Error(file+" is missing student identification");
+ for(const [source,outputs] of Object.entries(w.connections||{})){
+  if(!nodeNames.has(source))throw Error(file+" connection source does not exist: "+source);
+  for(const output of outputs.main||[])for(const edge of output||[])if(!nodeNames.has(edge.node))throw Error(file+" connection target does not exist: "+edge.node);
+ }
+}
 (async()=>{
  const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
  const page=await browser.newPage({viewport:{width:1920,height:1080}});
@@ -41,8 +65,20 @@ const flows=fs.readdirSync("lab4/flows").filter(x=>x.endsWith(".json")).sort().m
     if(file.startsWith("flow-10")){record.redisExists=compose(["exec","-T","redis","redis-cli","EXISTS","smirnov"]).trim();if(record.redisExists!=="0")throw Error("Redis key still exists");}
     // Fetch actual stored execution summaries where the editor API exposes them.
     const q=new URLSearchParams({filter:JSON.stringify({workflowId:w.id}),limit:"5"});
-    const ex=await page.request.get(base+"/rest/executions?"+q);
-    if(ex.ok()){const x=await ex.json();const rows=x.data?.results||x.data?.data||x.data||x.results||[];if(Array.isArray(rows)){record.executions=rows.map(z=>({id:z.id,status:z.status,finished:z.finished,workflowId:z.workflowId}));}}
+    let rows=[];
+    for(let attempt=0;attempt<12;attempt++){
+      const ex=await page.request.get(base+"/rest/executions?"+q);
+      if(ex.ok()){
+        const x=await ex.json();
+        const found=x.data?.results||x.data?.data||x.data||x.results||[];
+        if(Array.isArray(found))rows=found;
+      }
+      if(rows.some(z=>z.status==="success"||z.status==="error"||z.status==="crashed"))break;
+      await page.waitForTimeout(1000);
+    }
+    record.executions=rows.map(z=>({id:z.id,status:z.status,finished:z.finished,workflowId:z.workflowId}));
+    if(!rows.length)throw Error("No execution record was stored for "+file);
+    if(!rows.some(z=>z.status==="success"))throw Error("Execution did not finish successfully for "+file+": "+JSON.stringify(record.executions));
    }catch(e){record.error=String(e.message).slice(0,500);}
 
   }
