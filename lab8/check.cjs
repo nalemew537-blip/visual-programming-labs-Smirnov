@@ -105,6 +105,21 @@ run("OpenAPI 3 contract defines all five CRUD operations", () => {
   assert.ok(openapi.components.schemas.CreateBooking.required.includes("duration_hours"));
   assert.equal(openapi.components.schemas.Booking.properties.start_at.format, "int64");
 });
+run("OpenAPI path parameter and PATCH body are correctly specified", () => {
+  const item = openapi.paths["/smirnov_241_bookings/{id}"];
+  assert.ok(item.parameters.some((parameter) => parameter.name === "id" && parameter.in === "path" && parameter.required === true && parameter.schema.type === "integer"));
+  const patch = item.patch;
+  const schema = patch.requestBody.content["application/json"].schema;
+  assert.equal(schema.minProperties, 1);
+  assert.equal(schema.additionalProperties, false);
+  assert.ok(!schema.required || schema.required.length === 0, "PATCH fields must remain optional");
+  for (const code of ["200", "400", "404"]) assert.ok(patch.responses[code], "PATCH response " + code + " is missing");
+});
+run("CSV headers match the three-table schema", () => {
+  assert.deepEqual(Object.keys(studios[0]).sort(), ["available", "capacity", "id", "location", "name"]);
+  assert.deepEqual(Object.keys(equipment[0]).sort(), ["available", "category", "hourly_rate", "id", "name"]);
+  assert.deepEqual(Object.keys(bookings[0]).sort(), ["duration_hours", "equipment_id", "id", "paid", "start_at", "status", "studio_id", "title"]);
+});
 run("Documentation distinguishes the contract from a live Xano deployment", () => {
   const apiDoc = fs.readFileSync(path.join(root, "docs", "api.md"), "utf8");
   const report = fs.readFileSync(path.join(root, "docs", "report.md"), "utf8");
