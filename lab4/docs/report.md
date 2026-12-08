@@ -35,6 +35,24 @@ Docker Compose: образ n8nio/n8n, порт 5678, два bind volume (`/home/
 
 Исходники подготовлены в формате импорта n8n. Первый реальный запуск Docker подтвердил n8n 2.49.5 и Redis 7.4.12, а также успешную регистрацию владельца и вход (HTTP 200). [Версия n8n](../evidence/n8n-version.txt), [версия Redis](../evidence/redis-version.txt), [результаты](../evidence/results.json). Права доступа исправлены. Повторный запуск подтвердил импорт всех восьми workflow и их повторный [экспорт из n8n](../evidence/n8n-export.json). Получены [снимки редактора](../screenshots/). Повторный тест через Execute успешно завершён: все восемь workflow имеют статус success. Redis GET вернул Smirnov / СДП УИР 241, после DELETE команда EXISTS вернула 0. [Фактические результаты](../evidence/results.json), [скриншоты](../screenshots/). После повторного импорта экспорта и перезапуска n8n отдельно подтверждён автоматический запуск Schedule Trigger: выполнение №9 для `lab4workflow0006` завершилось со статусом `success` и режимом `trigger`, без кнопки Execute ([JSON результата](../evidence/scheduled-execution.json), [прогон GitHub Actions](https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/47950056985)).
 
+## Выполнение в редакторе
+
+![Workflow 01-manual-set](../screenshots/01-manual-set.png)
+
+![Workflow 02-code](../screenshots/02-code.png)
+
+![Workflow 03-if](../screenshots/03-if.png)
+
+![Workflow 04-set](../screenshots/04-set.png)
+
+![Workflow 05-http](../screenshots/05-http.png)
+
+![Workflow 06-schedule](../screenshots/06-schedule.png)
+
+![Workflow 09-redis](../screenshots/09-redis.png)
+
+![Workflow 10-redis](../screenshots/10-redis.png)
+
 ## Вывод
 
 В ходе работы проверены все восемь workflow в n8n, включая работу с Redis. Получены результаты выполнения и экспорт из редактора. Ачивки не выполнялись.

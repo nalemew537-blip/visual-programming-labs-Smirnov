@@ -1,7 +1,7 @@
 [
   {
-    "updatedAt": "2026-11-25T00:09:46.577Z",
-    "createdAt": "2026-11-25T00:09:46.577Z",
+    "updatedAt": "2026-12-08T00:03:59.598Z",
+    "createdAt": "2026-12-08T00:03:59.598Z",
     "id": "lab4workflow0001",
     "name": "01 Smirnov / СДП УИР 241 — Manual / Set / Code",
     "description": null,
@@ -100,7 +100,7 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "ac0eaf6a-14fa-4575-9161-e51814f21512",
+    "versionId": "2bad79e5-d0b2-46f8-9256-a3c4b499f043",
     "activeVersionId": null,
     "versionCounter": 1,
     "triggerCount": 0,
@@ -108,21 +108,21 @@
     "tags": [],
     "shared": [
       {
-        "updatedAt": "2026-11-25T00:09:46.579Z",
-        "createdAt": "2026-11-25T00:09:46.579Z",
+        "updatedAt": "2026-12-08T00:03:59.600Z",
+        "createdAt": "2026-12-08T00:03:59.600Z",
         "role": "workflow:owner",
         "workflowId": "lab4workflow0001",
-        "projectId": "X3tAsj7cD2ImrjQ2",
+        "projectId": "CtF6xwebrzLPM9sY",
         "project": {
-          "updatedAt": "2026-11-25T00:09:41.613Z",
-          "createdAt": "2026-11-25T00:09:00.800Z",
-          "id": "X3tAsj7cD2ImrjQ2",
+          "updatedAt": "2026-12-08T00:03:51.256Z",
+          "createdAt": "2026-12-08T00:03:20.042Z",
+          "id": "CtF6xwebrzLPM9sY",
           "name": "Arseniy Smirnov <lab4-test@example.invalid>",
           "type": "personal",
           "icon": null,
           "description": null,
           "customTelemetryTags": [],
-          "creatorId": "eb9f45a1-396f-48dc-b77e-e2618c5c4fec"
+          "creatorId": "856a3efe-bd94-4ee2-bb74-d5148a383eb8"
         }
       }
     ],
@@ -132,8 +132,8 @@
     }
   },
   {
-    "updatedAt": "2026-11-25T00:09:46.581Z",
-    "createdAt": "2026-11-25T00:09:46.581Z",
+    "updatedAt": "2026-12-08T00:03:59.602Z",
+    "createdAt": "2026-12-08T00:03:59.602Z",
     "id": "lab4workflow0002",
     "name": "02 Smirnov / СДП УИР 241 — Code",
     "description": null,
@@ -208,7 +208,7 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "514b9673-e4b1-4c74-94af-62895cd94d9a",
+    "versionId": "a5a000b2-d024-4062-aace-10990922d628",
     "activeVersionId": null,
     "versionCounter": 1,
     "triggerCount": 0,
@@ -216,21 +216,21 @@
     "tags": [],
     "shared": [
       {
-        "updatedAt": "2026-11-25T00:09:46.582Z",
-        "createdAt": "2026-11-25T00:09:46.582Z",
+        "updatedAt": "2026-12-08T00:03:59.603Z",
+        "createdAt": "2026-12-08T00:03:59.603Z",
         "role": "workflow:owner",
         "workflowId": "lab4workflow0002",
-        "projectId": "X3tAsj7cD2ImrjQ2",
+        "projectId": "CtF6xwebrzLPM9sY",
         "project": {
-          "updatedAt": "2026-11-25T00:09:41.613Z",
-          "createdAt": "2026-11-25T00:09:00.800Z",
-          "id": "X3tAsj7cD2ImrjQ2",
+          "updatedAt": "2026-12-08T00:03:51.256Z",
+          "createdAt": "2026-12-08T00:03:20.042Z",
+          "id": "CtF6xwebrzLPM9sY",
           "name": "Arseniy Smirnov <lab4-test@example.invalid>",
           "type": "personal",
           "icon": null,
           "description": null,
           "customTelemetryTags": [],
-          "creatorId": "eb9f45a1-396f-48dc-b77e-e2618c5c4fec"
+          "creatorId": "856a3efe-bd94-4ee2-bb74-d5148a383eb8"
         }
       }
     ],
@@ -240,8 +240,8 @@
     }
   },
   {
-    "updatedAt": "2026-11-25T00:09:46.583Z",
-    "createdAt": "2026-11-25T00:09:46.583Z",
+    "updatedAt": "2026-12-08T00:03:59.605Z",
+    "createdAt": "2026-12-08T00:03:59.605Z",
     "id": "lab4workflow0003",
     "name": "03 Smirnov / СДП УИР 241 — IF",
     "description": null,
@@ -378,7 +378,7 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "950c610c-ebfd-47b2-90e6-5523e9456e7c",
+    "versionId": "64414430-ce2c-47c0-8f3a-524cd7b8a170",
     "activeVersionId": null,
     "versionCounter": 1,
     "triggerCount": 0,
@@ -386,21 +386,21 @@
     "tags": [],
     "shared": [
       {
-        "updatedAt": "2026-11-25T00:09:46.584Z",
-        "createdAt": "2026-11-25T00:09:46.584Z",
+        "updatedAt": "2026-12-08T00:03:59.606Z",
+        "createdAt": "2026-12-08T00:03:59.606Z",
         "role": "workflow:owner",
         "workflowId": "lab4workflow0003",
-        "projectId": "X3tAsj7cD2ImrjQ2",
+        "projectId": "CtF6xwebrzLPM9sY",
         "project": {
-          "updatedAt": "2026-11-25T00:09:41.613Z",
-          "createdAt": "2026-11-25T00:09:00.800Z",
-          "id": "X3tAsj7cD2ImrjQ2",
+          "updatedAt": "2026-12-08T00:03:51.256Z",
+          "createdAt": "2026-12-08T00:03:20.042Z",
+          "id": "CtF6xwebrzLPM9sY",
           "name": "Arseniy Smirnov <lab4-test@example.invalid>",
           "type": "personal",
           "icon": null,
           "description": null,
           "customTelemetryTags": [],
-          "creatorId": "eb9f45a1-396f-48dc-b77e-e2618c5c4fec"
+          "creatorId": "856a3efe-bd94-4ee2-bb74-d5148a383eb8"
         }
       }
     ],
@@ -410,8 +410,8 @@
     }
   },
   {
-    "updatedAt": "2026-11-25T00:09:46.585Z",
-    "createdAt": "2026-11-25T00:09:46.585Z",
+    "updatedAt": "2026-12-08T00:03:59.608Z",
+    "createdAt": "2026-12-08T00:03:59.608Z",
     "id": "lab4workflow0004",
     "name": "04 Smirnov / СДП УИР 241 — Set fields",
     "description": null,
@@ -516,7 +516,7 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "fb9d9996-2590-4c47-a82e-4175d74699a1",
+    "versionId": "461472ce-f221-45ea-b501-9d9db22586dc",
     "activeVersionId": null,
     "versionCounter": 1,
     "triggerCount": 0,
@@ -524,21 +524,21 @@
     "tags": [],
     "shared": [
       {
-        "updatedAt": "2026-11-25T00:09:46.586Z",
-        "createdAt": "2026-11-25T00:09:46.586Z",
+        "updatedAt": "2026-12-08T00:03:59.609Z",
+        "createdAt": "2026-12-08T00:03:59.609Z",
         "role": "workflow:owner",
         "workflowId": "lab4workflow0004",
-        "projectId": "X3tAsj7cD2ImrjQ2",
+        "projectId": "CtF6xwebrzLPM9sY",
         "project": {
-          "updatedAt": "2026-11-25T00:09:41.613Z",
-          "createdAt": "2026-11-25T00:09:00.800Z",
-          "id": "X3tAsj7cD2ImrjQ2",
+          "updatedAt": "2026-12-08T00:03:51.256Z",
+          "createdAt": "2026-12-08T00:03:20.042Z",
+          "id": "CtF6xwebrzLPM9sY",
           "name": "Arseniy Smirnov <lab4-test@example.invalid>",
           "type": "personal",
           "icon": null,
           "description": null,
           "customTelemetryTags": [],
-          "creatorId": "eb9f45a1-396f-48dc-b77e-e2618c5c4fec"
+          "creatorId": "856a3efe-bd94-4ee2-bb74-d5148a383eb8"
         }
       }
     ],
@@ -548,8 +548,8 @@
     }
   },
   {
-    "updatedAt": "2026-11-25T00:09:46.587Z",
-    "createdAt": "2026-11-25T00:09:46.587Z",
+    "updatedAt": "2026-12-08T00:03:59.610Z",
+    "createdAt": "2026-12-08T00:03:59.610Z",
     "id": "lab4workflow0005",
     "name": "05 Smirnov / СДП УИР 241 — HTTP Request",
     "description": null,
@@ -634,7 +634,7 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "9d6b6eb5-6c11-449c-9165-89a001492ba7",
+    "versionId": "e89c7fce-c3e7-48e8-aabb-0007479f5473",
     "activeVersionId": null,
     "versionCounter": 1,
     "triggerCount": 0,
@@ -642,21 +642,21 @@
     "tags": [],
     "shared": [
       {
-        "updatedAt": "2026-11-25T00:09:46.589Z",
-        "createdAt": "2026-11-25T00:09:46.589Z",
+        "updatedAt": "2026-12-08T00:03:59.612Z",
+        "createdAt": "2026-12-08T00:03:59.612Z",
         "role": "workflow:owner",
         "workflowId": "lab4workflow0005",
-        "projectId": "X3tAsj7cD2ImrjQ2",
+        "projectId": "CtF6xwebrzLPM9sY",
         "project": {
-          "updatedAt": "2026-11-25T00:09:41.613Z",
-          "createdAt": "2026-11-25T00:09:00.800Z",
-          "id": "X3tAsj7cD2ImrjQ2",
+          "updatedAt": "2026-12-08T00:03:51.256Z",
+          "createdAt": "2026-12-08T00:03:20.042Z",
+          "id": "CtF6xwebrzLPM9sY",
           "name": "Arseniy Smirnov <lab4-test@example.invalid>",
           "type": "personal",
           "icon": null,
           "description": null,
           "customTelemetryTags": [],
-          "creatorId": "eb9f45a1-396f-48dc-b77e-e2618c5c4fec"
+          "creatorId": "856a3efe-bd94-4ee2-bb74-d5148a383eb8"
         }
       }
     ],
@@ -666,8 +666,8 @@
     }
   },
   {
-    "updatedAt": "2026-11-25T00:09:46.590Z",
-    "createdAt": "2026-11-25T00:09:46.590Z",
+    "updatedAt": "2026-12-08T00:03:59.613Z",
+    "createdAt": "2026-12-08T00:03:59.613Z",
     "id": "lab4workflow0006",
     "name": "06 Smirnov / СДП УИР 241 — Schedule",
     "description": null,
@@ -729,7 +729,7 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "cfc75342-2835-4859-bf8f-804f76494e1b",
+    "versionId": "a9c072c6-67d1-47a8-8ce6-d996ed98cfff",
     "activeVersionId": null,
     "versionCounter": 1,
     "triggerCount": 0,
@@ -737,21 +737,21 @@
     "tags": [],
     "shared": [
       {
-        "updatedAt": "2026-11-25T00:09:46.591Z",
-        "createdAt": "2026-11-25T00:09:46.591Z",
+        "updatedAt": "2026-12-08T00:03:59.614Z",
+        "createdAt": "2026-12-08T00:03:59.614Z",
         "role": "workflow:owner",
         "workflowId": "lab4workflow0006",
-        "projectId": "X3tAsj7cD2ImrjQ2",
+        "projectId": "CtF6xwebrzLPM9sY",
         "project": {
-          "updatedAt": "2026-11-25T00:09:41.613Z",
-          "createdAt": "2026-11-25T00:09:00.800Z",
-          "id": "X3tAsj7cD2ImrjQ2",
+          "updatedAt": "2026-12-08T00:03:51.256Z",
+          "createdAt": "2026-12-08T00:03:20.042Z",
+          "id": "CtF6xwebrzLPM9sY",
           "name": "Arseniy Smirnov <lab4-test@example.invalid>",
           "type": "personal",
           "icon": null,
           "description": null,
           "customTelemetryTags": [],
-          "creatorId": "eb9f45a1-396f-48dc-b77e-e2618c5c4fec"
+          "creatorId": "856a3efe-bd94-4ee2-bb74-d5148a383eb8"
         }
       }
     ],
@@ -761,8 +761,8 @@
     }
   },
   {
-    "updatedAt": "2026-11-25T00:09:46.592Z",
-    "createdAt": "2026-11-25T00:09:46.592Z",
+    "updatedAt": "2026-12-08T00:03:59.615Z",
+    "createdAt": "2026-12-08T00:03:59.615Z",
     "id": "lab4workflow0009",
     "name": "09 Smirnov / СДП УИР 241 — Redis SET GET",
     "description": null,
@@ -859,7 +859,7 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "9be8d313-83b6-4f4d-b8d7-e49c006e11ca",
+    "versionId": "3c830d75-f4f8-468e-8863-e0219ed3ee61",
     "activeVersionId": null,
     "versionCounter": 1,
     "triggerCount": 0,
@@ -867,21 +867,21 @@
     "tags": [],
     "shared": [
       {
-        "updatedAt": "2026-11-25T00:09:46.593Z",
-        "createdAt": "2026-11-25T00:09:46.593Z",
+        "updatedAt": "2026-12-08T00:03:59.617Z",
+        "createdAt": "2026-12-08T00:03:59.617Z",
         "role": "workflow:owner",
         "workflowId": "lab4workflow0009",
-        "projectId": "X3tAsj7cD2ImrjQ2",
+        "projectId": "CtF6xwebrzLPM9sY",
         "project": {
-          "updatedAt": "2026-11-25T00:09:41.613Z",
-          "createdAt": "2026-11-25T00:09:00.800Z",
-          "id": "X3tAsj7cD2ImrjQ2",
+          "updatedAt": "2026-12-08T00:03:51.256Z",
+          "createdAt": "2026-12-08T00:03:20.042Z",
+          "id": "CtF6xwebrzLPM9sY",
           "name": "Arseniy Smirnov <lab4-test@example.invalid>",
           "type": "personal",
           "icon": null,
           "description": null,
           "customTelemetryTags": [],
-          "creatorId": "eb9f45a1-396f-48dc-b77e-e2618c5c4fec"
+          "creatorId": "856a3efe-bd94-4ee2-bb74-d5148a383eb8"
         }
       }
     ],
@@ -891,8 +891,8 @@
     }
   },
   {
-    "updatedAt": "2026-11-25T00:09:46.594Z",
-    "createdAt": "2026-11-25T00:09:46.594Z",
+    "updatedAt": "2026-12-08T00:03:59.618Z",
+    "createdAt": "2026-12-08T00:03:59.618Z",
     "id": "lab4workflow0010",
     "name": "10 Smirnov / СДП УИР 241 — Redis Delete / Exists",
     "description": null,
@@ -1010,7 +1010,7 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "92533eb2-c220-415d-bf3e-b8a72578582b",
+    "versionId": "7eb5b4ac-4c9b-4dc4-9603-9216959cfd04",
     "activeVersionId": null,
     "versionCounter": 1,
     "triggerCount": 0,
@@ -1018,21 +1018,21 @@
     "tags": [],
     "shared": [
       {
-        "updatedAt": "2026-11-25T00:09:46.595Z",
-        "createdAt": "2026-11-25T00:09:46.595Z",
+        "updatedAt": "2026-12-08T00:03:59.619Z",
+        "createdAt": "2026-12-08T00:03:59.619Z",
         "role": "workflow:owner",
         "workflowId": "lab4workflow0010",
-        "projectId": "X3tAsj7cD2ImrjQ2",
+        "projectId": "CtF6xwebrzLPM9sY",
         "project": {
-          "updatedAt": "2026-11-25T00:09:41.613Z",
-          "createdAt": "2026-11-25T00:09:00.800Z",
-          "id": "X3tAsj7cD2ImrjQ2",
+          "updatedAt": "2026-12-08T00:03:51.256Z",
+          "createdAt": "2026-12-08T00:03:20.042Z",
+          "id": "CtF6xwebrzLPM9sY",
           "name": "Arseniy Smirnov <lab4-test@example.invalid>",
           "type": "personal",
           "icon": null,
           "description": null,
           "customTelemetryTags": [],
-          "creatorId": "eb9f45a1-396f-48dc-b77e-e2618c5c4fec"
+          "creatorId": "856a3efe-bd94-4ee2-bb74-d5148a383eb8"
         }
       }
     ],
