@@ -6,7 +6,7 @@ const base="http://localhost:1880";
 const flows=fs.readdirSync("lab2/flows").filter(f=>f.endsWith(".json")).sort().map(f=>({file:f,nodes:JSON.parse(fs.readFileSync("lab2/flows/"+f))}));
 (async()=>{
  const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
- const page=await browser.newPage({viewport:{width:1920,height:1080}});
+ const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5});
  const results=[];
  try {
   await prepareEditor(page,base);

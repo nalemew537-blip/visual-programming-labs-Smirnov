@@ -7,6 +7,10 @@ async function prepareEditor(page, base) {
     });
     await page.reload();
     await page.waitForFunction(() => window.RED?.nodes?.workspace?.("lab2-tab-01") && RED.debug?.clearMessageList);
+    const tour = page.locator(".red-ui-tourGuide-popover");
+    await tour.waitFor({state: "visible", timeout: 3500}).catch(() => {});
+    if (await tour.isVisible()) await page.keyboard.press("Escape");
+    await tour.waitFor({state: "hidden"});
     const decline = page.getByText("No, do not enable notifications", {exact: true});
     if (await decline.isVisible()) await decline.click();
     await page.evaluate(() => {
@@ -18,6 +22,9 @@ async function prepareEditor(page, base) {
 async function showFlow(page, id) {
     await page.evaluate(id => {
         RED.workspaces.show(id);
+    }, id);
+    await page.waitForTimeout(300);
+    await page.evaluate(() => {
         RED.debug.clearMessageList(true);
         RED.actions.invoke("core:zoom-fit");
     }, id);

@@ -1,2 +1,16 @@
-const {chromium}=require("playwright");
-(async()=>{const b=await chromium.launch({headless:true,args:["--no-sandbox"]});try{const p=await b.newPage({viewport:{width:1600,height:950}});await p.goto("http://localhost:1880/");await p.waitForFunction(()=>window.RED&&RED.workspaces&&typeof RED.workspaces.show==="function",{},{timeout:60000});await p.waitForTimeout(2000);const dismiss=p.getByText("No, do not enable notifications",{exact:true});if(await dismiss.isVisible().catch(()=>false))await dismiss.click();await p.evaluate(()=>RED.workspaces.show("lab2-tab-11"));const d=p.locator("#red-ui-sidebar-tab-debug, #sidebar-tab-debug").first();if(await d.count())await d.click().catch(()=>{});const r=await p.request.post("http://localhost:1880/inject/l2-11-read");if(r.status()!==200)throw Error("Read inject failed: "+r.status());await p.waitForTimeout(2000);if(await dismiss.isVisible().catch(()=>false))await dismiss.click();await p.screenshot({path:"lab2/evidence/file-after-restart.png"});}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+const {chromium} = require("playwright");
+const {prepareEditor, showFlow} = require("./editor-capture.cjs");
+(async () => {
+    const browser = await chromium.launch({headless:true, args:["--no-sandbox"]});
+    try {
+        const page = await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5});
+        await prepareEditor(page, "http://localhost:1880");
+        await showFlow(page, "lab2-tab-11");
+        const response = await page.request.post("http://localhost:1880/inject/l2-11-read");
+        if (!response.ok()) throw Error("Read inject failed: " + response.status());
+        await page.waitForTimeout(1500);
+        await page.screenshot({path:"lab2/evidence/file-after-restart.png"});
+    } finally {
+        await browser.close();
+    }
+})().catch(error => {console.error(error);process.exitCode=1;});
