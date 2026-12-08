@@ -143,6 +143,9 @@ Path: /smirnov_241_bookings/{id}
 | GET удалённой записи | HTTP 404 |
 | GET /999999999 | HTTP 404 |
 | POST с duration_hours=0 | HTTP 400 |
+| POST с несуществующим studio_id | HTTP 400 |
+| PATCH /999999999 | HTTP 404 |
+| DELETE /999999999 | HTTP 404 |
 
 Для автоматической проверки опубликованного endpoint скопируйте base URL API group и выполните:
 
