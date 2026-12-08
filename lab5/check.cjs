@@ -251,7 +251,8 @@ const record = (name, status, details) => {
         } else {
           await chat.getByText("Погода в Гродно", {exact:true}).last().click();
           await chat.getByText(/Температура в Гродно:/).waitFor();
-          const answer = await chat.getByText(/Температура в Гродно:/).last().innerText();
+          const message = chat.getByText(/Температура в Гродно:.*°C/s).last();
+          const answer = await message.innerText();
           result.weatherAnswer = answer.trim().slice(0, 250);
           if (!/Гродно:\s*[-−]?\d+(?:[.,]\d+)?\s*°C/.test(answer)) {
             await chat.screenshot({
