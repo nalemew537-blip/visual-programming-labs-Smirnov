@@ -1,10 +1,6 @@
 name: Lab 2 - Telegram live test
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/lab2-telegram.yml'
-      - 'lab2/check-telegram.cjs'
 permissions:
   contents: write
 concurrency:
