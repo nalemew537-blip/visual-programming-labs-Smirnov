@@ -208,6 +208,7 @@ const record = (name, status, details) => {
       { timeout: 45000 }
     );
     await page.screenshot({ path: path.join(shots, "04-published-editor.png"), fullPage: true });
+    await page.goto(base + "/typebots/" + botId + "/edit", {waitUntil:"networkidle"});
     // The board menu is the rightmost menu trigger on the flow toolbar.
     const menuButtons = page.locator('button[aria-haspopup="menu"]:visible');
     const menus = await menuButtons.evaluateAll(buttons => buttons.map((button, index) => {
