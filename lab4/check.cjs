@@ -79,6 +79,26 @@ for(const {file,w} of flows){
     record.executions=rows.map(z=>({id:z.id,status:z.status,finished:z.finished,workflowId:z.workflowId}));
     if(!rows.length)throw Error("No execution record was stored for "+file);
     if(!rows.some(z=>z.status==="success"))throw Error("Execution did not finish successfully for "+file+": "+JSON.stringify(record.executions));
+    // Inspect the same executed nodes a student opens during the defense.
+    const demoNodes = file.startsWith("flow-03") ? ["True", "False"] :
+      file.startsWith("flow-09") ? ["Redis Set", "Redis Get"] :
+      file.startsWith("flow-10") ? ["Redis Delete", "Exists check"] :
+      [w.nodes.at(-1).name];
+    record.outputScreens = [];
+    for (const [index, name] of demoNodes.entries()) {
+      await page.locator('[data-test-id="canvas-node"][data-node-name=' + JSON.stringify(name) + ']').dblclick();
+      const output = page.locator('[data-test-id="output-panel"]');
+      await output.waitFor({timeout:10000});
+      const table = output.getByText("Table", {exact:true}).first();
+      if (await table.isVisible()) await table.click();
+      const expected = name === "True" ? "high" : name === "False" ? "low" :
+        name === "Redis Get" ? "Smirnov / СДП УИР 241" : null;
+      if (expected) await output.getByText(expected, {exact:false}).first().waitFor();
+      const filename = file.slice(5,7) + "-output-" + (index + 1) + ".png";
+      await page.screenshot({path:shots + "/" + filename, animations:"disabled"});
+      record.outputScreens.push({node:name,file:filename});
+      await page.locator('[data-test-id="ndv-close-button"]').click();
+    }
    }catch(e){record.error=String(e.message).slice(0,500);}
 
   }
