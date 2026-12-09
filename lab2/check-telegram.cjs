@@ -1,14 +1,36 @@
 const fs=require("fs");
 (async()=>{
- const token=process.env.TELEGRAM_BOT_TOKEN;
+ const token=process.env.TELEGRAM_BOT_TOKEN?.trim();
  if(!token){console.error("Repository secret TELEGRAM_BOT_TOKEN is missing");process.exitCode=1;return;}
+ if (!/^\d+:[A-Za-z0-9_-]+$/.test(token)) { console.error("Invalid bot token format in repository secret"); process.exitCode=1; return; }
  fs.mkdirSync("lab2/data",{recursive:true});fs.mkdirSync("lab2/evidence",{recursive:true});
  let result;
- try{
-  const r=await fetch("https://api.telegram.org/bot"+token+"/getMe",{signal:AbortSignal.timeout(15000)});
-  result=await r.json();
- }catch{console.error("Telegram API unreachable");process.exitCode=1;return;}
- if(!result.ok||result.result.username.toLowerCase()!=="tvl_lab2_smirnov_bot"){console.error("Token invalid or belongs to a different bot");process.exitCode=1;return;}
+ for (let attempt = 1; attempt <= 3; attempt++) {
+   let response;
+   try {
+     response = await fetch("https://api.telegram.org/bot" + token + "/getMe", {
+       signal: AbortSignal.timeout(15000)
+     });
+     if (response.status < 500 && response.status !== 429) {
+       if (!response.ok) throw Object.assign(new Error(), { status: response.status });
+       result = await response.json();
+       break;
+     }
+   } catch (error) {
+     if (error.status) {
+       console.error("Telegram getMe rejected the request: HTTP " + error.status);
+       process.exitCode = 1;
+       return;
+     }
+   }
+   console.error("Telegram getMe attempt " + attempt + ": " + (response ? "HTTP " + response.status : "network unavailable"));
+   if (attempt < 3) await new Promise(resolve => setTimeout(resolve, 3000 * attempt));
+ }
+ if (!result?.ok || result.result?.username?.toLowerCase() !== "tvl_lab2_smirnov_bot") {
+   console.error(result ? "Unexpected bot identity" : "No successful response from Telegram");
+   process.exitCode = 1;
+   return;
+ }
  fs.writeFileSync("lab2/evidence/telegram-api.txt","PASS: Telegram getMe authenticated @"+result.result.username+"\n");
  console.log("Telegram getMe authenticated expected bot");
  const a=JSON.parse(fs.readFileSync("lab2/flows/flow-10-telegram.json","utf8"));

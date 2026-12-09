@@ -2,7 +2,7 @@ name: Lab 2 - Telegram live test
 on:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: lab2-telegram
   cancel-in-progress: false
@@ -18,9 +18,10 @@ jobs:
         run: |
           mkdir -p lab2/evidence
           node lab2/check-telegram.cjs
+          cp lab2/evidence/telegram-api.txt /tmp/lab2-telegram-api.txt
           sudo chown -R 1000:1000 lab2/data
           docker pull nodered/node-red:5.0.10
-          docker run --rm -v "$PWD/lab2/data:/data" --entrypoint npm nodered/node-red:latest install --prefix /data --save-exact node-red-contrib-telegrambot@19.0.5
+          docker run --rm -v "$PWD/lab2/data:/data" --entrypoint npm nodered/node-red:5.0.10 install --prefix /data --save-exact node-red-contrib-telegrambot@19.0.5
           docker compose -f lab2/compose.yaml up -d
           for i in $(seq 1 60); do
             if curl -fsS http://localhost:1880/ >/dev/null 2>&1; then break; fi
@@ -44,13 +45,10 @@ jobs:
       - name: Stop test bot
         if: always()
         run: docker compose -f lab2/compose.yaml down || true
-      - name: Save only sanitized evidence
+      - name: Upload results of this live run
         if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lab2/evidence/telegram-*.txt
-          if ! git diff --cached --quiet; then
-            git commit -m "Record Telegram API and live reply verification"
-            git push origin HEAD:main
-          fi
+        uses: actions/upload-artifact@v4
+        with:
+          name: telegram-live-results
+          path: /tmp/lab2-telegram-*.txt
+          if-no-files-found: ignore

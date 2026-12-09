@@ -8,7 +8,7 @@
 
 Предусмотрен Docker Desktop, закреплённый образ nodered/node-red:5.0.10, порт 1880 и локальная папка data, подключённая к /data. [Конфигурация](../compose.yaml), [инструкция запуска](../RUN.md).
 
-Контейнер повторно запущен в GitHub Actions после закрепления версий. Последний успешный прогон [48171899605](https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/48171899605) использовал Node.js v24.22.3, Node-RED v5.0.10, Dashboard 3.6.6, node-red-contrib-telegrambot v19.0.5. [Журнал запуска](../evidence/startup.log), [состояние Docker](../evidence/docker-ps.txt), [запуск GitHub Actions](https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/45508555489).
+Контейнер повторно запущен в GitHub Actions после закрепления версий. Последний успешный прогон [48173035496](https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/48173035496) использовал Node.js v24.22.3, Node-RED v5.0.10, Dashboard 3.6.6, node-red-contrib-telegrambot v19.0.5. [Журнал запуска](../evidence/startup.log), [состояние Docker](../evidence/docker-ps.txt), [запуск GitHub Actions](https://github.com/nalemew537-blip/visual-programming-labs-Smirnov/actions/runs/45508555489).
 
 ## Потоки
 
@@ -38,7 +38,7 @@
 
 ## Проверка
 
-Проверены 12 JSON-файлов и 68 элементов; 14 проверок JavaScript-функций пройдены. В GitHub Actions добавлена структурная проверка обязательных нод, соединений и ключевых настроек каждого потока перед запуском. В работающем Node-RED получены 12 успешных вызовов Inject (HTTP 200), подтверждены пять HTTP-запросов с ожидаемыми статусами 200, 400 и 404. Последний runtime-прогон 48171899605 завершился success после добавления структурной проверки всех 12 JSON-потоков, типов нод, соединений и ключевых настроек. Журнал подтверждает подключение MQTT к HiveMQ и запуск Dashboard. [Результаты браузерной проверки](../evidence/browser-results.json), [журнал работы](../evidence/runtime.log).
+Проверены 12 JSON-файлов и 68 элементов; 14 проверок JavaScript-функций пройдены. В GitHub Actions добавлена структурная проверка обязательных нод, соединений и ключевых настроек каждого потока перед запуском. В работающем Node-RED получены 12 успешных вызовов Inject (HTTP 200), подтверждены пять HTTP-запросов с ожидаемыми статусами 200, 400 и 404. Последний runtime-прогон 48173035496 завершился success после добавления структурной проверки всех 12 JSON-потоков, типов нод, соединений и ключевых настроек. Журнал подтверждает подключение MQTT к HiveMQ и запуск Dashboard. [Результаты браузерной проверки](../evidence/browser-results.json), [журнал работы](../evidence/runtime.log).
 
 ### Скриншоты
 
@@ -93,3 +93,5 @@
 ![file-after-restart](../screenshots/file-after-restart.png)
 
 ![Ответы бота в Telegram](../screenshots/telegram-chat.webp)
+
+[Результаты Docker-проверки всех 12 потоков и отдельного теста Telegram](../evidence/last-runtime-run.md).
