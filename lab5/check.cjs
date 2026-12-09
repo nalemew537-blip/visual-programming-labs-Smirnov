@@ -124,19 +124,29 @@ const record = (name, status, details) => {
     }
     await page.screenshot({ path: path.join(shots, "02-workspace.png") });
 
+    async function importFromFile(file) {
     await page.goto(base + "/typebots/create", { waitUntil: "networkidle" });
     // The file input belongs to the import form even when its label is hidden.
     const input = page.locator('input[type="file"][accept*="json" i]');
     if (await input.count() === 1) {
-      await input.setInputFiles(flowPath);
+      await input.setInputFiles(file);
     } else {
       const upload = page.getByRole("button", { name: /import a file/i });
       const [chooser] = await Promise.all([
         page.waitForEvent("filechooser"),
         upload.click(),
       ]);
-      await chooser.setFiles(flowPath);
+      await chooser.setFiles(file);
     }
+      await page.waitForURL(/\/typebots\/[^/]+\/edit\/?$/);
+      await page.getByText("Start", {exact:true}).first().waitFor();
+      const closeVideo = page.getByRole("button", {name:"Close", exact:true});
+      if (await closeVideo.count() === 1 && await closeVideo.isVisible()) await closeVideo.click();
+    }
+    await importFromFile(path.resolve("lab5/exports/template-before.json"));
+    await page.getByText("Welcom", {exact:true}).first().waitFor();
+    await page.screenshot({path:path.join(shots, "template-before.png")});
+    await importFromFile(flowPath);
     try {
       await page.waitForFunction(
         () => /^\/typebots\/[^/]+\/edit\/?$/.test(window.location.pathname),
@@ -198,6 +208,24 @@ const record = (name, status, details) => {
       { timeout: 45000 }
     );
     await page.screenshot({ path: path.join(shots, "04-published-editor.png"), fullPage: true });
+    // The board menu is the rightmost menu trigger on the flow toolbar.
+    const menuButtons = page.locator('button[aria-haspopup="menu"]:visible');
+    const menus = await menuButtons.evaluateAll(buttons => buttons.map((button, index) => {
+      const box = button.getBoundingClientRect();
+      return { index, x: box.x, y: box.y };
+    }));
+    const boardMenu = menus.filter(box => box.y >= 50 && box.y < 130).sort((a,b) => b.x-a.x)[0];
+    if (!boardMenu) throw new Error("Cannot locate the flow toolbar menu");
+    await menuButtons.nth(boardMenu.index).click();
+    const downloadPending = page.waitForEvent("download");
+    await page.getByText(/export (flow|bot|typebot)/i).first().click();
+    const download = await downloadPending;
+    const exportPath = path.join(out, "editor-export.json");
+    await download.saveAs(exportPath);
+    const exported = JSON.parse(fs.readFileSync(exportPath, "utf8"));
+    if (exported.id !== botId || exported.name !== expectedEditorLabels[0])
+      throw new Error("Exported file does not match the imported bot");
+    record("Download published flow from the editor", "passed");
     const shareUrl = base + "/typebots/" + botId + "/share";
     await page.goto(shareUrl, { waitUntil: "networkidle" });
     await page.waitForTimeout(1000);
@@ -253,6 +281,7 @@ const record = (name, status, details) => {
           await chat.getByText(/Температура в Гродно:/).waitFor();
           const message = chat.getByText(/Температура в Гродно:.*°C/s).last();
           const answer = await message.innerText();
+          await chat.getByText("Как обновляются данные?", {exact:true}).last().waitFor();
           result.weatherAnswer = answer.trim().slice(0, 250);
           if (!/Гродно:\s*[-−]?\d+(?:[.,]\d+)?\s*°C/.test(answer)) {
             await chat.screenshot({
