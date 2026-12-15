@@ -8,7 +8,40 @@
 
 Первый промпт отправлен в Bubble AI Agent. Bubble сгенерировал приложение с русскоязычным интерфейсом. На полученном скриншоте видны Header с текстом «ТВП: Смирнов Арсений», форма «Новая книга» с полями названия и автора, checkbox «Прочитано», кнопка «Добавить книгу», область «Мои книги (0)» и Footer. В редакторе отображалось «0 issues».
 
-Дословный использованный промпт: [prompts.md](prompts.md).  
+Исходный промпт из [prompts.md](prompts.md)
+
+```text
+Create a web application called "Book List" with a Russian-language interface.
+
+The application should be public and work without user registration. It is designed for an educational demonstration.
+
+Structure the page into three sections: Header, Body and Footer.
+
+In the header, display the text: "ТВП: Смирнов Арсений".
+
+The main purpose is to manage a personal list of books.
+
+Create a database entity called Book with the following fields:
+- title (text) — book title
+- author (text) — author's name
+- is_read (yes/no) — reading status
+
+Implement CRUD functionality:
+1. Create: add a new book using a form.
+2. Read: display all books in a list.
+3. Update: edit an existing book.
+4. Delete: remove a book.
+
+Add the following interface elements:
+- Input fields for title and author.
+- A checkbox for reading status.
+- An "Добавить книгу" button.
+- A list of books with their authors and reading status.
+- "Редактировать" and "Удалить" buttons for each book.
+
+Use a clean, modern, responsive design. Keep the interface simple and intuitive. Do not use paid plugins or external APIs.
+```
+
 Скриншот генерации получен от студента в чате; его ещё необходимо поместить в репозиторий как `screenshots/01-prompt.png`.
 
 Важно: наличие формы на экране пока не подтверждает, что Create/Read/Update/Delete workflows работают. Функциональность будет проверена отдельно.
@@ -52,11 +85,30 @@
 
 Создан новый тип `ReadingLog` с четырьмя полями разных типов: `Book` (ссылка на Book), `LogDate` (date), `Finished` (yes/no), `Notes` (text). Созданы три записи; существующие записи Book не удалялись и не дублировались. Создана отдельная страница `reading-log` с формой, повторяющимся списком, кнопками Edit/Delete и формой редактирования. В Bubble Agent отмечены отдельные сценарии Create, Open Edit, Save Changes и Delete; чтение списка отображается в Preview, но точная реализация Read workflow не проверена. Полная проверка CRUD не пройдена. При проверке обнаружено, что связи Book в ReadingLog содержат ссылки на существующие Book, но часть связей соответствует не тем тестовым записям; кроме того, Preview показывает «Книга: не указана». В настройке Dropdown `rl_book` обнаружены Type of choices = Dropdown, Choices source = Static list, Option caption = Choose book вместо динамического поиска книг. Repeating Group также имеет некорректный источник/условие `Finished is empty`. Попытка исправить эти свойства через браузерную автоматизацию не удалась из-за недоступности динамических контролов редактора. Даты в записях отображаются как 30.11.2026 вместо 01.12.2026. Создание, редактирование и удаление тестовой записи end-to-end не подтверждены.
 
+### Как связаны книги и журнал
+
+Одна книга может встречаться в журнале несколько раз. Например, у «Дюны» может быть запись о начале чтения и ещё одна о последней главе. Поле `ReadingLog.Book` хранит ссылку на карточку, а заголовок берётся из её поля `Title`. При удалении заметки сама книга должна остаться в каталоге.
+
+### План проверки в Preview
+
+Перед проверкой записать исходное количество записей N. Для теста использовать только новую заметку.
+
+| Действие | Что проверить в workflow | Ожидаемый результат |
+|---|---|---|
+| Create | Создать ReadingLog, передать выбранный Book, дату, Finished = no и Notes = «Проверка главы 1» | Появилась одна новая запись о «Дюне», всего N + 1 |
+| Read | По отдельной кнопке «Показать записи» вывести в Repeating Group результаты поиска ReadingLog без ограничения Finished is empty | После перезагрузки и нажатия кнопки видны «Дюна», выбранная дата и заметка |
+| Update | Передать выбранный ReadingLog в окно редактирования и сохранить изменения этой записи | Notes изменилось на «Глава прочитана», Finished = yes, количество осталось N + 1 |
+| Delete | Удалить тестовый ReadingLog из выбранной строки | В журнале снова N записей, «Дюна» осталась в Book |
+
+### Ссылка на приложение
+
+Добавить адрес dev-версии страницы `reading-log` из Preview после проверки.
+
 ## 5. Проверка сохранения AI-промптов
 
 Дословный промпт из части 1 сохранён в этом отчёте и в [prompts.md](prompts.md). Методичка также требует дословно сохранить AI-промпт для новой сущности из части 4.1. В текущем prompts.md Prompt 2 и Prompt 3 прямо помечены как planned / not yet run; поэтому они не являются подтверждением использования ИИ. Точная формулировка и ответ ИИ для генерации ReadingLog пока не сохранены. Этот пункт остаётся незавершённым: при следующем доступе к Bubble нужно выполнить промпт для ReadingLog, сохранить его дословно и зафиксировать полученный ответ, не выдавая подготовленный текст за уже использованный.
 
-## 5. Скриншоты
+### Скриншоты
 
 Перечень требуемых снимков и их статус: [screenshots/README.md](../screenshots/README.md). Ачивки не выполняются.
 
