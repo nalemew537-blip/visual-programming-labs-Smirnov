@@ -1,21 +1,35 @@
-# Скриншоты лабораторной №3 — Bubble
+# Скриншоты Bubble
 
-| Файл | Что должно быть видно | Статус |
-|---|---|---|
-| 01-prompt.png | Результат AI-генерации каркаса | Снимок получен в чате; ещё не добавлен в репозиторий |
-| 02-buildguide-01.png | Общий список персональных рекомендаций Build Guides | Снимок получен в чате; ещё не добавлен в репозиторий |
-| 02-buildguide-02.png | Подробная инструкция Book data type and database | Снимок получен в чате; ещё не добавлен в репозиторий |
-| 02-buildguide-before.png | Интерфейс до применения идеи | Не сделан |
-| 02-buildguide-after.png | Интерфейс после применения идеи | Не сделан |
-| 03-global-variable.png | Global variable типа Color и её применение | Не сделан |
-| 04-style.png | Новый стиль на основе переменной | Не сделан |
-| 05-component.png | Добавленный готовый компонент | Не сделан |
-| 06-data-type.png | ReadingLog и три поля разных типов | Не сделан |
-| 07-data-records.png | Три записи App Data без дубликатов | Снимок получен в чате; ещё не добавлен в репозиторий |
-| 08-workflow-create.png | Preview с результатом CRUD | Не сделан |
-| 09-workflow-create.png | Workflow создания | Не сделан |
-| 10-workflow-delete.png | Workflow удаления | Не сделан |
-| 10a-workflow-read.png | Workflow чтения (дополнительный снимок) | Не сделан |
-| 10b-workflow-update.png | Workflow обновления (дополнительный снимок) | Не сделан |
+[Главная страница до ручной доработки](../screenshots/01-index.png)
 
-Ачивки не выполняются. Добавлять только реальные скриншоты из Bubble.
+[Переменная primary-color](../screenshots/03-global-variable.png)
+
+[Фон стиля PrimaryButton](../screenshots/04-style.png)
+
+[Стиль кнопки «Добавить книгу»](../screenshots/04a-button.png)
+
+[Компонент Hero после адаптации](../screenshots/05-component.png)
+
+[Переход в журнал](../screenshots/05a-navigation.png)
+
+[Поля ReadingLog](../screenshots/06-data-type.png)
+
+[Три исходные записи](../screenshots/07-data-records.png)
+
+[Создание записи о «Дюне»](../screenshots/08-workflow-create.png)
+
+[Workflow создания](../screenshots/09-workflow-create.png)
+
+[Workflow удаления](../screenshots/10-workflow-delete.png)
+
+[Загрузка списка при открытии страницы](../screenshots/10a-workflow-read.png)
+
+[Сохранение изменений](../screenshots/10b-workflow-update.png)
+
+[Открытие формы редактирования](../screenshots/10c-edit.png)
+
+[Изменение статуса и заметки](../screenshots/08a-update.png)
+
+[Журнал после удаления тестовой записи](../screenshots/08b-delete.png)
+
+Снимок 01-index показывает исходный вид страницы в Design. Отдельных снимков генерации, Build Guides и структуры Book до и после изменения полей в этом наборе нет.

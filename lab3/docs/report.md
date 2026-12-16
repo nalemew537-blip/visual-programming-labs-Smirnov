@@ -42,7 +42,7 @@ Add the following interface elements:
 Use a clean, modern, responsive design. Keep the interface simple and intuitive. Do not use paid plugins or external APIs.
 ```
 
-Скриншот генерации получен от студента в чате; его ещё необходимо поместить в репозиторий как `screenshots/01-prompt.png`.
+[Главная страница до ручной доработки](../screenshots/01-index.png). Момент завершения генерации отдельно не зафиксирован в этом наборе.
 
 Проверка операций с журналом чтения приведена в разделе 4.
 
@@ -61,15 +61,7 @@ Use a clean, modern, responsive design. Keep the interface simple and intuitive.
 
 Поле Owner у записей оставлено пустым, поскольку в учебном приложении пока не настроена регистрация пользователей. На таблице App data видны ровно три записи без дубликатов. Скриншот получен в переписке, но пока не добавлен в репозиторий.
 
-### Build Guide 2
-
-Методичка требует изучить 1–2 Build Guides, поэтому одного изученного руководства достаточно. Дополнительное руководство Add books не обязательно. Получены два скриншота исследования: общий список персональных рекомендаций и подробная инструкция Book data type and database. Снимки пока находятся в переписке и ещё не добавлены в репозиторий. Для фиксации применения идеи используются исходный снимок структуры Book до добавления полей и снимок после добавления Owner и Public; оба снимка также требуется поместить в репозиторий.
-
-Для проектирования базы и списка дополнительно использованы официальные справочные материалы Bubble:
-- [The database](https://manual.bubble.io/help-guides/data/the-database): Data Type, fields, searches, Repeating Group.
-- [Creating, saving and deleting data](https://manual.bubble.io/help-guides/data/the-database/creating-saving-and-deleting-data): создание записей, изменение и удаление через workflows.
-
-Эти справочные материалы не заменяют обязательное изучение Build Guides.
+Для подтверждения исследования осталось приложить снимки Build Guides и структуры Book до и после добавления полей.
 
 ## 3. Ручная доработка интерфейса
 
@@ -121,13 +113,47 @@ Use a clean, modern, responsive design. Keep the interface simple and intuitive.
 Generate a workflow that Создай отдельный Workflow для операции Read на странице reading-log. Название Workflow: Загрузить записи. Событие: Page is loaded. Действие: Display list in a repeating group. Используй существующую Repeating Group журнала чтения. Источник данных: Do a search for ReadingLogs без дополнительных ограничений, с сортировкой по LogDate от новых записей к старым. При загрузке страницы должны отображаться все существующие записи ReadingLog. Не изменяй существующие workflows создания, редактирования и удаления, структуру базы данных и дизайн страницы. Не создавай новые элементы интерфейса.
 ```
 
-## 5. Проверка сохранения AI-промптов
+## 5. Материалы работы
 
-Дословный промпт из части 1 сохранён в этом отчёте и в [prompts.md](prompts.md). Методичка также требует дословно сохранить AI-промпт для новой сущности из части 4.1. В текущем prompts.md Prompt 2 и Prompt 3 прямо помечены как planned / not yet run; поэтому они не являются подтверждением использования ИИ. Точная формулировка и ответ ИИ для генерации ReadingLog пока не сохранены. Этот пункт остаётся незавершённым: при следующем доступе к Bubble нужно выполнить промпт для ReadingLog, сохранить его дословно и зафиксировать полученный ответ, не выдавая подготовленный текст за уже использованный.
+Первый запрос и запрос для Read приведены выше. В [prompts.md](prompts.md) есть также черновики. Дословный запрос для создания ReadingLog из части 4.1 пока не восстановлен.
 
-### Скриншоты
+### Интерфейс
 
-Перечень требуемых снимков и их статус: [screenshots/README.md](../screenshots/README.md). Ачивки не выполняются.
+![Переменная primary-color](../screenshots/03-global-variable.png)
+
+![Фон стиля PrimaryButton](../screenshots/04-style.png)
+
+![Стиль кнопки «Добавить книгу»](../screenshots/04a-button.png)
+
+![Компонент Hero после адаптации](../screenshots/05-component.png)
+
+![Переход в журнал](../screenshots/05a-navigation.png)
+
+### База данных
+
+![Поля ReadingLog](../screenshots/06-data-type.png)
+
+![Три исходные записи](../screenshots/07-data-records.png)
+
+### Проверка в Preview
+
+![Создание записи о «Дюне»](../screenshots/08-workflow-create.png)
+
+![Изменение статуса и заметки](../screenshots/08a-update.png)
+
+![Журнал после удаления тестовой записи](../screenshots/08b-delete.png)
+
+### Сценарии
+
+![Workflow создания](../screenshots/09-workflow-create.png)
+
+![Загрузка списка при открытии страницы](../screenshots/10a-workflow-read.png)
+
+![Открытие формы редактирования](../screenshots/10c-edit.png)
+
+![Сохранение изменений](../screenshots/10b-workflow-update.png)
+
+![Workflow удаления](../screenshots/10-workflow-delete.png)
 
 ## 6. Вывод
 
