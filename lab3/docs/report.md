@@ -48,7 +48,9 @@ Use a clean, modern, responsive design. Keep the interface simple and intuitive.
 
 ## 2. Исследование идеи
 
-Требование методички: изучить 1–2 Bubble Build Guides, сохранить 2–3 скриншота, описать полезные идеи и применить минимум одну идею с фиксацией «до/после».
+В персональных рекомендациях для Book List я выбрал Book data type and database, чтобы разобраться, как хранить сведения о книге и её владельце.
+
+![Список Build Guides для Book List](../screenshots/02-buildguide-01.png)
 
 ### Build Guide 1 — Book data type and database
 
