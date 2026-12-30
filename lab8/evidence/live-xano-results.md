@@ -39,3 +39,13 @@ HTTP 200:
 {"success":true,"message":"Booking deleted successfully","id":11}
 ```
 Удаление тестовой записи подтверждено ответом. Повторный GET после удаления не показан.
+
+## Снимки запросов
+
+- [GET списка после импорта, до исправления studios_id](../screenshots/08-get-bookings-before-repair.webp)
+- [GET записи по ID до исправления studios_id](../screenshots/09-get-booking-before-repair.webp)
+- [GET с фильтром planned до исправления studios_id](../screenshots/10-get-filter-before-repair.webp)
+- [Десять броней, обе связи заполнены](../screenshots/11-bookings-relations.webp)
+- [POST: создана тестовая запись №11, HTTP 200](../screenshots/12-post.webp)
+- [PATCH: изменена запись №11, HTTP 200](../screenshots/13-patch.webp)
+- [DELETE: удалена запись №11, HTTP 200](../screenshots/14-delete.webp)

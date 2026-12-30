@@ -8,6 +8,6 @@
 | CRUD, path и query параметры, JSON | 5 опубликованных endpoint, GET list/id/status, POST/PATCH/DELETE подтверждены снимками; PATCH со строго частичным телом не проверен |
 | Swagger | [Открытая документация](https://x8ki-letl-twmt.n7.xano.io/api:hrxSLvtR), пять операций видны на снимке |
 | Отчёт и 3–5 промптов | [Отчёт](docs/report.md), [протокол реальных результатов](evidence/live-xano-results.md) |
-| Снимки dashboard, таблиц, связей, функций, Swagger | Предоставлены в чате снимки таблицы bookings, группы, Swagger, GET/POST/PATCH/DELETE; требуется перенести изображения в репозиторий и дополнить недостающие виды |
+| Снимки dashboard, таблиц, связей, функций, Swagger | [14 реальных снимков](screenshots) сохранены: схемы, связи, API group, Swagger, GET/POST/PATCH/DELETE; дополнить dashboard, заполненные studios/equipment и Function Stack |
 
 [Демонстрация](DEFENSE.md). Ачивки не выполнялись.

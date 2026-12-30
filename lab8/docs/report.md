@@ -57,8 +57,25 @@ Enum status: planned, confirmed, completed. Связи bookings → studios и b
 
 ## Ограничения и оформление
 
-Использованы бесплатные Database, Table Reference, Enum, Workspace Agent, API Group, Inputs, Function Stack, Swagger и CSV import. Платные функции и ачивки не использовались. Предварительный Multi-Doc и OpenAPI оставлены как материалы проектирования, не как экспорт live Xano. Снимки интерфейса и запросов предоставлены в чате, но ещё не сохранены в GitHub; необходимо приложить оригинальные изображения. Название workspace на снимках отображалось как «Арсений's Workspace»; требуется подтвердить переименование с фамилией Smirnov. Публичный API содержит только учебные вымышленные записи; не предназначен для production.
+Использованы бесплатные Database, Table Reference, Enum, Workspace Agent, API Group, Inputs, Function Stack, Swagger и CSV import. Платные функции и ачивки не использовались. Предварительный Multi-Doc и OpenAPI оставлены как материалы проектирования, не как экспорт live Xano. В [папке screenshots](../screenshots) сохранены 14 реальных снимков интерфейса и запросов. Отдельные финальные снимки заполненных studios и equipment, dashboard и Function Stack ещё не приложены. Название workspace на снимках отображалось как «Арсений's Workspace»; требуется подтвердить переименование с фамилией Smirnov. Публичный API содержит только учебные вымышленные записи; не предназначен для production.
 
 ## Вывод
 
 Созданы три связанные таблицы и опубликованы пять CRUD-эндпоинтов; основные операции подтверждены реальными ответами Xano. Перед окончательной сдачей необходимо приложить реальные снимки и проверить название workspace. Итоговый личный вывод студент формулирует самостоятельно.
+
+## Скриншоты
+
+- [Структура studios](../screenshots/01-studios-schema.webp)
+- [Структура equipment](../screenshots/02-equipment-schema.webp)
+- [Результат Workspace Agent (заявление агента)](../screenshots/03-agent-result.webp)
+- [Подтверждение публикации](../screenshots/04-publish-confirmation.webp)
+- [API group, пять endpoint](../screenshots/05-api-group.webp)
+- [Публичный Swagger](../screenshots/06-swagger.webp)
+- [Предпросмотр импорта 10 студий](../screenshots/07-studios-csv-import.webp)
+- [GET списка после импорта, до исправления studios_id](../screenshots/08-get-bookings-before-repair.webp)
+- [GET записи по ID до исправления studios_id](../screenshots/09-get-booking-before-repair.webp)
+- [GET с фильтром planned до исправления studios_id](../screenshots/10-get-filter-before-repair.webp)
+- [Десять броней, обе связи заполнены](../screenshots/11-bookings-relations.webp)
+- [POST: создана тестовая запись №11, HTTP 200](../screenshots/12-post.webp)
+- [PATCH: изменена запись №11, HTTP 200](../screenshots/13-patch.webp)
+- [DELETE: удалена запись №11, HTTP 200](../screenshots/14-delete.webp)
