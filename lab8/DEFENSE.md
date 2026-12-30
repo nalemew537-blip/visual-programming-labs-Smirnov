@@ -6,7 +6,7 @@
 
 ## Демонстрация
 
-Открой подготовленные docs/model.md и docs/api.md. После развёртывания открой Swagger своей API group. Выполни GET списка и GET с фильтром status. Через POST создай тестовое бронирование, сохрани выданный id, вызови GET, PATCH и DELETE для этого id. Повторный GET должен вернуть 404. Из корня репозитория запусти `node lab8/smoke-test.mjs` с XANO_API_BASE_URL своей группы.
+Открой [опубликованный Swagger](https://x8ki-letl-twmt.n7.xano.io/api:hrxSLvtR). Покажи GET /bookings, GET /bookings?status=planned, GET /bookings/1. Для CRUD создай отдельную тестовую запись с studios_id=1 и equipment_id=1, запомни выданный ID, измени paid через PATCH и удали только созданную запись через DELETE. Не используй ID 11 повторно: он уже удалён в предыдущей проверке. Исходные десять записей не трогай. [Фактические результаты](evidence/live-xano-results.md). Прежний локальный smoke-test относится к проектному контракту и не адаптирован к live API.
 
 История работы из корня репозитория — `git log --oneline -- lab8`.
 
