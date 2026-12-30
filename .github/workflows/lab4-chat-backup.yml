@@ -1,0 +1,26 @@
+name: Lab4 chat backup
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lab4-chat-backup.yml']
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '50f6f538dec0b016b7366dd66654f02b50476729'
+      - name: Archive exact committed lab4 files
+        run: |
+          mkdir -p /tmp/lab4-chat-backup
+          git archive --format=zip --output=/tmp/lab4-chat-backup/lab4-backup.zip HEAD lab4 .github/workflows/lab4-check.yml
+          git ls-tree -r HEAD lab4 .github/workflows/lab4-check.yml > /tmp/lab4-chat-backup/git-manifest.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab4-chat-backup-50f6f53
+          path: /tmp/lab4-chat-backup/
+          retention-days: 7
+          if-no-files-found: error
