@@ -1,37 +1,58 @@
-<xml xmlns="https://developers.google.com/blockly/xml">
-  <block type="component_event" id="hello_event" x="36" y="36">
-    <mutation component_type="Button" is_generic="false" instance_name="SmirnovHello" event_name="Click"></mutation>
-    <field name="COMPONENT_SELECTOR">SmirnovHello</field>
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="component_event" id="o~(Iw!c_{9JF2CxC5Tcq" x="-252" y="-133">
+    <mutation component_type="Button" is_generic="false" instance_name="Smirnov241Hello" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">Smirnov241Hello</field>
     <statement name="DO">
-      <block type="controls_if" id="check_name">
+      <block type="controls_if" id="HM9#{j=`oWa44sEMN(G7">
         <mutation else="1"></mutation>
         <value name="IF0">
-          <block type="text_isempty" id="empty">
+          <block type="text_isEmpty" id="gWS17.,s3[1(yQ$!0yyT">
             <value name="VALUE">
-              <block type="component_set_get" id="get_name">
-                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="SmirnovName"></mutation>
-                <field name="COMPONENT_SELECTOR">SmirnovName</field><field name="PROP">Text</field>
+              <block type="component_set_get" id=")my4~3aT=-*ir#2jyQEr">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="Smirnov241Name"></mutation>
+                <field name="COMPONENT_SELECTOR">Smirnov241Name</field>
+                <field name="PROP">Text</field>
               </block>
             </value>
           </block>
         </value>
         <statement name="DO0">
-          <block type="component_set_get" id="empty_message">
-            <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="SmirnovResult"></mutation>
-            <field name="COMPONENT_SELECTOR">SmirnovResult</field><field name="PROP">Text</field>
-            <value name="VALUE"><block type="text" id="error_text"><field name="TEXT">Введите имя!</field></block></value>
+          <block type="component_set_get" id="2TPWko+N:B7@,iTDw^~s">
+            <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="Smirnov241Result"></mutation>
+            <field name="COMPONENT_SELECTOR">Smirnov241Result</field>
+            <field name="PROP">Text</field>
+            <value name="VALUE">
+              <block type="text" id="t$7=|jP:-76Z]9f8-bVb">
+                <field name="TEXT">Введите имя!</field>
+              </block>
+            </value>
           </block>
         </statement>
         <statement name="ELSE">
-          <block type="component_set_get" id="greeting_message">
-            <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="SmirnovResult"></mutation>
-            <field name="COMPONENT_SELECTOR">SmirnovResult</field><field name="PROP">Text</field>
+          <block type="component_set_get" id="-%4I9iMaZ;f=ot~F(;Mh">
+            <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="Smirnov241Result"></mutation>
+            <field name="COMPONENT_SELECTOR">Smirnov241Result</field>
+            <field name="PROP">Text</field>
             <value name="VALUE">
-              <block type="text_join" id="greeting_join">
+              <block type="text_join" id="/]-ay7{C,{kV!}3:Cdy$">
                 <mutation items="3"></mutation>
-                <value name="ADD0"><block type="text" id="prefix"><field name="TEXT">Привет, </field></block></value>
-                <value name="ADD1"><block type="component_set_get" id="name_value"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="SmirnovName"></mutation><field name="COMPONENT_SELECTOR">SmirnovName</field><field name="PROP">Text</field></block></value>
-                <value name="ADD2"><block type="text" id="suffix"><field name="TEXT">!</field></block></value>
+                <value name="ADD0">
+                  <block type="text" id="cco7|zFH%WIvp-Uk84_3">
+                    <field name="TEXT">Привет, </field>
+                  </block>
+                </value>
+                <value name="ADD1">
+                  <block type="component_set_get" id="7tckTlg@|rj5)Bav[)A-">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="Smirnov241Name"></mutation>
+                    <field name="COMPONENT_SELECTOR">Smirnov241Name</field>
+                    <field name="PROP">Text</field>
+                  </block>
+                </value>
+                <value name="ADD2">
+                  <block type="text" id="mz`9?1m#.Rb_h.*@yN7r">
+                    <field name="TEXT">!</field>
+                  </block>
+                </value>
               </block>
             </value>
           </block>
@@ -39,5 +60,5 @@
       </block>
     </statement>
   </block>
-  <yacodeblocks ya-version="232" language-version="36"></yacodeblocks>
+  <yacodeblocks ya-version="247" language-version="34"></yacodeblocks>
 </xml>

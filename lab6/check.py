@@ -69,10 +69,10 @@ run("AIA archive opens, passes ZIP CRC and matches the source files", test_archi
 def test_project_properties():
     require(bool(archive_data), "archive not loaded")
     props = dict(line.split("=", 1) for line in archive_data["props"].splitlines() if "=" in line)
-    require(props.get("name") == "lab6_smirnov_hello", "unexpected project name")
-    require(props.get("main") == "com.kodular.smirnov.lab6_smirnov_hello.Screen1", "unexpected main Screen1 class")
+    require(props.get("name") == "lab6_Smirnov241_Hello", "unexpected project name")
+    require(props.get("main") == "io.kodular.nalemew537.lab6_Smirnov241_Hello.Screen1", "unexpected main Screen1 class")
     require(props.get("versionname") == "1.0", "unexpected version name")
-    require(props.get("aname") == "Smirnov Hello", "unexpected app name")
+    require(json.loads(archive_data["scm"].split("$JSON", 1)[1].split("|#", 1)[0])["Properties"]["AppName"] == props["name"], "unexpected app name")
     require(props.get("sizing") == "Responsive", "responsive sizing is not enabled")
 run("Kodular project metadata is consistent", test_project_properties)
 
@@ -88,18 +88,18 @@ def test_screen_scm():
     require(props.get("$Name") == "Screen1", "Screen1 form not found")
     require(props.get("Title") == "Приветствие", "screen title mismatch")
     expected = {
-        "SmirnovTitle": "Label",
-        "SmirnovName": "TextBox",
-        "SmirnovHello": "Button",
-        "SmirnovResult": "Label",
-        "SmirnovGroup": "Label",
+        "Smirnov241Title": "Label",
+        "Smirnov241Name": "TextBox",
+        "Smirnov241Hello": "Button",
+        "Smirnov241Result": "Label",
+        "Smirnov241Group": "Label",
     }
     require(len(components) == len(expected), "unexpected number of screen components")
     for name, component_type in expected.items():
         require(names.get(name, {}).get("$Type") == component_type, name + " component missing or has wrong type")
-    require(names["SmirnovHello"].get("Text") == "Поздороваться", "button caption mismatch")
-    require(names["SmirnovName"].get("Hint") == "Ваше имя", "TextBox hint mismatch")
-    require(names["SmirnovGroup"].get("Text") == "Smirnov / СДП УИР 241", "student/group label mismatch")
+    require(names["Smirnov241Hello"].get("Text") == "Поздороваться", "button caption mismatch")
+    require(names["Smirnov241Name"].get("Hint") == "Ваше имя", "TextBox hint mismatch")
+    require(names["Smirnov241Group"].get("Text") == "Smirnov / СДП УИР 241", "student/group label mismatch")
     uuids = [item.get("Uuid") for item in components]
     require(len(set(uuids)) == len(uuids) and all(uuids), "component UUIDs must be unique and non-empty")
     scm_data.update({"components": names, "form": props})
@@ -116,24 +116,24 @@ def test_block_xml():
     require(event is not None, "Button Click event block missing")
     mutation = direct_child(event, "mutation")
     require(mutation is not None, "event mutation missing")
-    require(mutation.attrib.get("instance_name") == "SmirnovHello", "Click event is not attached to greeting button")
+    require(mutation.attrib.get("instance_name") == "Smirnov241Hello", "Click event is not attached to greeting button")
     require(mutation.attrib.get("event_name") == "Click", "button Click event is missing")
     logic = block_in(event, "DO", "statement")
     require(logic is not None and logic.attrib.get("type") == "controls_if", "event must execute an if/else block")
     if_mutation = direct_child(logic, "mutation")
     require(if_mutation is not None and if_mutation.attrib.get("else") == "1", "if/else block must contain ELSE branch")
     empty_check = block_in(logic, "IF0", "value")
-    require(empty_check is not None and empty_check.attrib.get("type") == "text_isempty", "IF0 must check whether the name is empty")
+    require(empty_check is not None and empty_check.attrib.get("type") == "text_isEmpty", "IF0 must check whether the name is empty")
     name_getter = block_in(empty_check, "VALUE", "value")
     require(name_getter is not None and name_getter.attrib.get("type") == "component_set_get", "empty check must read the name TextBox")
     name_mutation = direct_child(name_getter, "mutation")
-    require(name_mutation is not None and name_mutation.attrib.get("instance_name") == "SmirnovName", "empty check reads the wrong component")
+    require(name_mutation is not None and name_mutation.attrib.get("instance_name") == "Smirnov241Name", "empty check reads the wrong component")
     require(name_mutation.attrib.get("set_or_get") == "get" and name_mutation.attrib.get("property_name") == "Text", "empty check must read TextBox.Text")
 
     empty_setter = block_in(logic, "DO0", "statement")
     require(empty_setter is not None and empty_setter.attrib.get("type") == "component_set_get", "empty branch must set result label")
     empty_mutation = direct_child(empty_setter, "mutation")
-    require(empty_mutation is not None and empty_mutation.attrib.get("instance_name") == "SmirnovResult", "empty branch sets wrong component")
+    require(empty_mutation is not None and empty_mutation.attrib.get("instance_name") == "Smirnov241Result", "empty branch sets wrong component")
     empty_text = block_in(empty_setter, "VALUE", "value")
     require(empty_text is not None and empty_text.attrib.get("type") == "text", "empty branch message block missing")
     empty_field = direct_child(empty_text, "field", "name", "TEXT")
@@ -142,7 +142,7 @@ def test_block_xml():
     greeting_setter = block_in(logic, "ELSE", "statement")
     require(greeting_setter is not None and greeting_setter.attrib.get("type") == "component_set_get", "ELSE branch must set result label")
     greeting_mutation = direct_child(greeting_setter, "mutation")
-    require(greeting_mutation is not None and greeting_mutation.attrib.get("instance_name") == "SmirnovResult", "greeting branch sets wrong component")
+    require(greeting_mutation is not None and greeting_mutation.attrib.get("instance_name") == "Smirnov241Result", "greeting branch sets wrong component")
     join = block_in(greeting_setter, "VALUE", "value")
     require(join is not None and join.attrib.get("type") == "text_join", "greeting must concatenate text")
     join_mutation = direct_child(join, "mutation")
@@ -158,7 +158,7 @@ def test_block_xml():
     require(prefix_field is not None and prefix_field.text == "Привет, ", "greeting prefix mismatch")
     require(suffix_field is not None and suffix_field.text == "!", "greeting suffix mismatch")
     name_value_mutation = direct_child(name_value, "mutation")
-    require(name_value_mutation is not None and name_value_mutation.attrib.get("instance_name") == "SmirnovName", "greeting reads the wrong TextBox")
+    require(name_value_mutation is not None and name_value_mutation.attrib.get("instance_name") == "Smirnov241Name", "greeting reads the wrong TextBox")
     require(name_value_mutation.attrib.get("set_or_get") == "get" and name_value_mutation.attrib.get("property_name") == "Text", "greeting must use TextBox.Text")
 
     component_names = set(scm_data["components"])
@@ -183,7 +183,7 @@ def evaluate_expression(block, name_value):
         mutation = direct_child(block, "mutation")
         require(mutation is not None, "component getter mutation missing")
         require(mutation.attrib.get("set_or_get") == "get", "expected a getter block")
-        require(mutation.attrib.get("instance_name") == "SmirnovName", "unexpected component getter")
+        require(mutation.attrib.get("instance_name") == "Smirnov241Name", "unexpected component getter")
         require(mutation.attrib.get("property_name") == "Text", "expected Text property")
         return name_value
     if block_type == "text_join":
@@ -199,7 +199,7 @@ def evaluate_expression(block, name_value):
 def evaluate_greeting(name_value):
     logic = block_data["logic"]
     condition = block_in(logic, "IF0", "value")
-    require(condition is not None and condition.attrib.get("type") == "text_isempty", "empty-name condition missing")
+    require(condition is not None and condition.attrib.get("type") == "text_isEmpty", "empty-name condition missing")
     name_getter = block_in(condition, "VALUE", "value")
     actual_name = evaluate_expression(name_getter, name_value)
     branch_name = "DO0" if actual_name == "" else "ELSE"
