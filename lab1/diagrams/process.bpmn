@@ -30,7 +30,7 @@
       <bpmn:outgoing>Flow_G2_Split</bpmn:outgoing>
       <bpmn:outgoing>Flow_G2_NoPay</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:parallelGateway id="Split" gatewayDirection="Diverging">
+    <bpmn:parallelGateway id="Split" name="Запустить обе ветви" gatewayDirection="Diverging">
       <bpmn:incoming>Flow_G2_Split</bpmn:incoming>
       <bpmn:outgoing>Flow_Split_Room</bpmn:outgoing>
       <bpmn:outgoing>Flow_Split_Confirm</bpmn:outgoing>
@@ -43,7 +43,7 @@
       <bpmn:incoming>Flow_Split_Confirm</bpmn:incoming>
       <bpmn:outgoing>Flow_Confirm_Join</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:parallelGateway id="Join" gatewayDirection="Converging">
+    <bpmn:parallelGateway id="Join" name="Дождаться обеих ветвей" gatewayDirection="Converging">
       <bpmn:incoming>Flow_Room_Join</bpmn:incoming>
       <bpmn:incoming>Flow_Confirm_Join</bpmn:incoming>
       <bpmn:outgoing>Flow_Join_Finish</bpmn:outgoing>
@@ -126,6 +126,9 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Split_di" bpmnElement="Split">
         <dc:Bounds x="1020" y="195" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1076" y="202" width="104" height="36"/>
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Room_di" bpmnElement="Room">
         <dc:Bounds x="1125" y="76" width="130" height="72"/>
@@ -135,6 +138,9 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Join_di" bpmnElement="Join">
         <dc:Bounds x="1315" y="195" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1197" y="202" width="114" height="36"/>
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Finish_di" bpmnElement="Finish">
         <dc:Bounds x="1415" y="184" width="130" height="72"/>
