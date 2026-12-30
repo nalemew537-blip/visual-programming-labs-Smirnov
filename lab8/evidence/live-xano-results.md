@@ -49,3 +49,13 @@ HTTP 200:
 - [POST: создана тестовая запись №11, HTTP 200](../screenshots/12-post.webp)
 - [PATCH: изменена запись №11, HTTP 200](../screenshots/13-patch.webp)
 - [DELETE: удалена запись №11, HTTP 200](../screenshots/14-delete.webp)
+
+## Финальные снимки
+
+- [Dashboard: 14 запросов, 0% ошибок и средняя задержка 57 мс](../screenshots/15-dashboard.webp)
+- [Таблица studios: 10 записей](../screenshots/16-studios-records.webp)
+- [Таблица equipment: 10 записей](../screenshots/17-equipment-records.webp)
+- [Схема связей: bookings → studios и equipment](../screenshots/18-table-relationships.webp)
+- [Function Stack POST: предусловия, проверка ссылок, создание записи и ответ](../screenshots/19-post-function-stack.webp)
+
+Снимок Dashboard подтверждает отображаемые метрики на момент просмотра, но не заменяет проверку всех негативных сценариев.

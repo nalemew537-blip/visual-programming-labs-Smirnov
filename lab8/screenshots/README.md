@@ -18,5 +18,10 @@
 | [12-post.webp](12-post.webp) | POST: создана тестовая запись №11, HTTP 200 |
 | [13-patch.webp](13-patch.webp) | PATCH: изменена запись №11, HTTP 200 |
 | [14-delete.webp](14-delete.webp) | DELETE: удалена запись №11, HTTP 200 |
+| [15-dashboard.webp](15-dashboard.webp) | Dashboard: 14 запросов, 0% ошибок и средняя задержка 57 мс |
+| [16-studios-records.webp](16-studios-records.webp) | Таблица studios: 10 записей |
+| [17-equipment-records.webp](17-equipment-records.webp) | Таблица equipment: 10 записей |
+| [18-table-relationships.webp](18-table-relationships.webp) | Схема связей: bookings → studios и equipment |
+| [19-post-function-stack.webp](19-post-function-stack.webp) | Function Stack POST: предусловия, проверка ссылок, создание записи и ответ |
 
-GET-снимки сделаны до ручного исправления studios_id; исправленные связи видны на 11-bookings-relations.webp. Снимки POST/PATCH/DELETE относятся только к тестовой записи №11. Отдельные финальные снимки заполненных studios и equipment, dashboard и Function Stack пока не приложены. Название workspace с фамилией также требует подтверждения.
+GET-снимки сделаны до ручного исправления studios_id; исправленные связи видны на 11-bookings-relations.webp. Снимки POST/PATCH/DELETE относятся только к тестовой записи №11. Финальные снимки dashboard, заполненных studios и equipment, схемы связей и Function Stack приложены. Workspace по решению студента не переименован.
